@@ -1,18 +1,19 @@
-# Модель полного полёта
+# Расчёт с фиксированными параметрами
 
-[Описание и уравнения в форме Коши](FULL_FLIGHT_MODEL.md) · [Word](Freedom7_KSP_Full_Flight_Model.docx) · [PDF](Freedom7_KSP_Full_Flight_Model.pdf).
+[Описание и форма Коши](FIXED_PARAMETERS_MODEL.md) · [Word](Freedom7_KSP_Fixed_Parameters_Model.docx) · [PDF](Freedom7_KSP_Fixed_Parameters_Model.pdf) · [Готовые проекты-ориентиры](EXAMPLES.md).
 
 Из корня проекта:
 
 ```powershell
-.\run_python.cmd model\full_flight.py
-.\run_python.cmd model\compare_full_flight.py
+.\compare_flight.cmd
 ```
 
-Игра не нужна. Расчёт: `full_flight.py`; параметры: `full_flight_parameters.json`; сравнение: `compare_full_flight.py`. Результаты — в `results/`.
+Выбирается последний завершённый полёт. Явный выбор: ` .\compare_flight.cmd --run runs/validation-20261213-222303-telemetry.csv --cutoff 125`.
 
-`prepare_full_flight.py` повторно извлекает параметры и калибрует сопротивление по опубликованной телеметрии. Готовый JSON позволяет считать без повторной калибровки.
+[physics_constants.json](physics_constants.json) содержит фиксированные параметры. [fixed_flight.py](fixed_flight.py) считает без CSV. [compare_flight.py](../compare_flight.py) отдельно читает игровые данные и строит сравнение. Апогей и команды спуска вычисляются моделью. Текущий CSV не меняет физику. Сопротивление определено по отдельному опорному полёту 100 с.
 
-Модель учитывает подъём, отделения, тормозные двигатели, атмосферный спуск и раскрытие парашютов. Управляющие события заданы по журналу, аэродинамика настроена по этому же полёту. Сравнение является калибровкой при известных командах, а не независимой проверкой прогноза. Удар о поверхность и разрушение не моделируются.
+[Графики](results/fixed-validation-20261213-222303/trajectory.png), [метрики](results/fixed-validation-20261213-222303/summary.json), [события](results/fixed-validation-20261213-222303/events-comparison.csv), [снимок констант](results/fixed-validation-20261213-222303/constants-snapshot.json). Для других запусков создаются отдельные папки.
 
-Апогей: расчёт 160,855 км, KSP 161,094 км. Касание: расчёт 721,48 с, KSP 758,56 с. Проверены массовый баланс, диапазон раскрытия, уточнение шага и энергия в вакууме.
+`freeze_reference_constants.py` — отдельная осознанная подготовка коэффициентов по опорному запуску. Сравнение её не вызывает. `test_fixed_model.py` проверяет, что изменение измерений не меняет расчётный CSV.
+
+[Предыдущая калибровочная версия](FULL_FLIGHT_MODEL.md), `full_flight_parameters.json` и результаты непосредственно в `results/` сохранены отдельно. Они использовали измеренные команды и настройку по самому запуску 125 с. Не подменять ими результаты основной схемы.

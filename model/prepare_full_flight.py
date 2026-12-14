@@ -1,5 +1,6 @@
 """Extract run-specific parameters and explicitly calibrate effective drag."""
 import csv
+import argparse
 import hashlib
 import json
 import math
@@ -11,8 +12,12 @@ import numpy as np
 
 
 def main():
-    folder=ROOT/'model'; run=ROOT/'runs/validation-20261213-222303-telemetry.csv'
-    event_path=ROOT/'runs/validation-20261213-222303-events.csv'
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reference-run',default='validation-20261213-222303')
+    parser.add_argument('--out',type=Path,default=ROOT/'model/full_flight_parameters.json')
+    args=parser.parse_args()
+    folder=ROOT/'model'; run=ROOT/'runs'/f'{args.reference_run}-telemetry.csv'
+    event_path=ROOT/'runs'/f'{args.reference_run}-events.csv'
     with run.open(encoding='utf-8-sig') as f:raw=list(csv.DictReader(f))
     with event_path.open(encoding='utf-8-sig') as f:events=list(csv.DictReader(f))
     keys=['t_s','altitude_m','mass_kg','vertical_speed_m_s','surface_speed_m_s','thrust_n','stage','g_force_g','pitch_deg']
@@ -62,7 +67,8 @@ def main():
     inferred=2*(radial_thrust-m*(acceleration+g))/denominator
     boost=[];statistics=[]
     for lo,hi in [(20,180),(180,280),(280,380),(380,600),(600,1400)]:
-        mask=(st==7)&(T>100000)&(v>lo)&(v<hi)&(inferred>0)&(inferred<20)
+        mask=(st==7)&(T>100000)&(v>lo)&(v<hi)&(inferred>0)&(inferred<20)&(flight_t<e['booster_cutoff']-1)&(flight_t>2)
+        if mask.sum()<10:continue
         k=float(np.median(inferred[mask]));boost.append([(lo+hi)/2,k]);statistics.append({'phase':'boost','speed_bin':[lo,hi],'samples':int(mask.sum()),'median_cds_m2':k})
     capsule=[]
     for lo,hi in [(70,250),(250,500),(500,800),(800,1500)]:
@@ -84,7 +90,7 @@ def main():
     source_info={path.relative_to(ROOT).as_posix():hashlib.sha256(path.read_bytes()).hexdigest() for path in [run,event_path]}
     p={
       'description':'Full KSP/BDB conditional flight model. Effective drag calibrated on reference flight, NOT independent validation.',
-      'reference_run':'validation-20261213-222303','sources_sha256':source_info,
+      'reference_run':args.reference_run,'sources_sha256':source_info,
       'clock':{'recorder_minus_launch_s':offset,'offset_estimates_s':offsets},
       'body':{'radius_m':600000,'mu_m3_s2':3.5316e12,'rotation_period_s':21549.425,'omega_rad_s':2*math.pi/21549.425,'atmosphere_depth_m':70000,'source_url':'https://forum.kerbalspaceprogram.com/topic/147393-launch-azimuth-or-how-to-tilt-your-orbit-if-youre-so-inclined/'},
       'atmosphere':{'rho0_kg_m3':1.225,'density_scale_height_m':5600,'pressure_atm_table':pressure,'note':'Exponential DENSITY is an approximation, not the exact installed KSP atmosphere. Pressure table inferred from reference main-engine thrust. CdS therefore absorbs density and aerodynamic simplifications.'},
@@ -117,7 +123,8 @@ def main():
         else:right=middle
     p['aerodynamics']['booster_cds_scale']=(left+right)/2
     p['aerodynamics']['cutoff_speed_calibration_target_m_s']=target
-    (folder/'full_flight_parameters.json').write_text(json.dumps(p,ensure_ascii=False,indent=2),encoding='utf-8')
+    args.out.parent.mkdir(parents=True,exist_ok=True)
+    args.out.write_text(json.dumps(p,ensure_ascii=False,indent=2),encoding='utf-8')
     print('offset',offset,'masses',p['masses'],'aero',p['aerodynamics'])
 
 
