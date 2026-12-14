@@ -1,0 +1,14 @@
+{
+  "guidance": "sas",
+  "requested_cutoff_s": 125.0,
+  "telemetry": "validation-20261213-222303-telemetry.csv",
+  "events": "validation-20261213-222303-events.csv",
+  "script_sha256": {
+    "autopilot.py": "1b783623e9eb357b402e8556eb19eafd85a35411473ce3851cf1b473e609c7b5",
+    "telemetry.py": "8f32886e09fcb5c3d94cbb2e273e847521700eac864b3af42307d0ca570ff276",
+    "validate_flight.py": "906b4a0b484a9b87a86713317dc08bdd3b04d03fa7df5342242513dded1f637e"
+  },
+  "started_at": "2026-12-13T22:23:04.000824+03:00",
+  "autopilot_exit_code": 0,
+  "finished_at": "2026-12-13T22:35:56.138310+03:00"
+}

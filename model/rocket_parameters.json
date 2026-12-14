@@ -1,0 +1,125 @@
+{
+  "description": "Parameters of the KSP/BDB model, not the historical Earth rocket.",
+  "prepared_date": "2026-12-11",
+  "reference_run": "validation-20261210-163716",
+  "reference_run_cutoff_s": 100,
+  "sources": {
+    "telemetry": {
+      "path": "runs/validation-20261210-163716-telemetry.csv",
+      "sha256": "cea67ab5a2cf6f95603f55e8f92b8ce4107f47c6d826e2442deeae72cad9ef5e"
+    },
+    "events": {
+      "path": "runs/validation-20261210-163716-events.csv",
+      "sha256": "0809245f1352660af9b2cb278ac946592cbafb218dbe259765ba79d18ace4092"
+    },
+    "craft": {
+      "path": "runs/validation-20261210-163716-vab.craft",
+      "sha256": "f830a5331eb3c5565c8592e5738797ec920002ef67bc5830b22f8b9aa542f3ac"
+    },
+    "engine_config": {
+      "path": "A:/Games/Kerbal Space Program/GameData/Bluedog_DB/Parts/Redstone/bluedog_Redstone_A7_TailUnit.cfg",
+      "sha256": "e02961c3d7fecab3c46f8d76216ab92774b23d38e966b819784f6bd99548c1a6"
+    },
+    "retro_config": {
+      "path": "A:/Games/Kerbal Space Program/GameData/Bluedog_DB/Parts/Mercury/bluedog_Mercury_RetroRocket.cfg",
+      "sha256": "39ba8f5742f438f046a859e3eb1fc26921118af1287073221012852f06a50795"
+    },
+    "patched_config_cache": {
+      "path": "A:/Games/Kerbal Space Program/GameData/ModuleManager.ConfigCache",
+      "sha256": "85da1ce419ba39794134a80d7c6744456b8dd191b46b78cffdb7c0bd1aea9268"
+    },
+    "tank_config": {
+      "path": "A:/Games/Kerbal Space Program/GameData/Bluedog_DB/Parts/Redstone/bluedog_Redstone_FuelTank.cfg",
+      "sha256": "e2fa8d9cf84981107122806024f5f3448249f731c3de25c11fbf552a32a3ce57"
+    },
+    "resource_definitions": {
+      "path": "A:/Games/Kerbal Space Program/GameData/Squad/Resources/ResourcesGeneric.cfg",
+      "sha256": "95d4c9112df7054ac73430690ffdbc69a38e4b8cecba7c2119c6cc894ffa9af4"
+    }
+  },
+  "masses": {
+    "initial": {
+      "kg": 11901.2109375,
+      "sample_t_s": 0.0
+    },
+    "capsule_after_booster_separation": {
+      "kg": 792.7111206054688,
+      "stage": 5,
+      "sample_t_s": 111.96,
+      "method": "first three consecutive stage samples with mass range below 0.001 kg"
+    },
+    "capsule_after_retropack_jettison": {
+      "kg": 723.9700317382812,
+      "stage": 3,
+      "sample_t_s": 232.18,
+      "method": "first three consecutive stage samples with mass range below 0.001 kg"
+    },
+    "capsule_after_parachute_nose_jettison": {
+      "kg": 693.9700317382812,
+      "stage": 1,
+      "sample_t_s": 326.48,
+      "method": "first three consecutive stage samples with mass range below 0.001 kg"
+    },
+    "landed": {
+      "kg": 693.9700317382812
+    }
+  },
+  "times_since_launch_command_s": {
+    "liftoff_command": 0.0,
+    "liftoff_detected": 1.56,
+    "booster_cutoff": 100.04,
+    "escape_tower_jettison": 100.04,
+    "capsule_separation": 110.88,
+    "apogee": 167.04,
+    "retrofire": 170.22,
+    "retropack_jettison": 230.96,
+    "drogue_command": 296.26,
+    "main_parachute_command": 325.48,
+    "landing_bag_command": 391.0,
+    "touchdown": 544.7
+  },
+  "main_engine": {
+    "part": "bluedog_Redstone_A7_TailUnit",
+    "selected_variant": "Redstone_A7",
+    "isp_sea_level_s": 218,
+    "isp_vacuum_s": 249,
+    "thrust_vacuum_n": 160000,
+    "thrust_sea_level_n_derived": 140080.32128514056,
+    "propellant_mass_flow_kg_s_derived": 65.52393336404359,
+    "source_kind": "installed BDB config, with variant selected by the archived craft"
+  },
+  "retro_engines": {
+    "part": "bluedog_Mercury_RetroRocket",
+    "count": 3,
+    "isp_sea_level_s": 60,
+    "isp_vacuum_s": 230,
+    "thrust_vacuum_each_n": 3300,
+    "thrust_vacuum_total_n": 9900,
+    "source_kind": "installed BDB config; these are capsule retrorockets, not upper launch stages"
+  },
+  "liquid_propellants": {
+    "LiquidFuel_initial_units": 765.0,
+    "Oxidizer_initial_units": 935.0,
+    "mass_per_unit_kg": 5,
+    "combined_initial_mass_kg": 8500,
+    "nominal_exhaustion_time_s_derived": 129.72359203124998,
+    "note": "Mass per unit comes from the installed stock resource definitions."
+  },
+  "geometry": {
+    "craft_bounding_size_m": [
+      2.85616207,
+      17.1602306,
+      2.85616207
+    ],
+    "tank_nominal_diameter_m": 1.25,
+    "circular_tank_cross_section_m2_derived": 1.227184630308513,
+    "area_note": "Cylinder cross-section chosen from nominal tank diameter; not the effective aerodynamic area of the full rocket. Bounding width includes fins."
+  },
+  "notes": [
+    "Only one main liquid launch stage. Post-separation capsule masses are distinct configurations, not masses of second and third launch stages.",
+    "Masses depend on fuel, RCS use and flight history; values here refer to the named 100-second run.",
+    "Telemetry t_s starts at recorder connection; event times start at launch command.",
+    "The 18:03 flight has events only: its cutoff is 129.9 s from fuel depletion, but no mass history was found for it.",
+    "Isp and engine thrust were not stored in the repository before this extraction; they are supplemented from local installed configs and selected craft variant."
+  ]
+}

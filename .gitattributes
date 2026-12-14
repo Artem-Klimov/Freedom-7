@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.csv -text whitespace=cr-at-eol
+*.craft -text
+# Preserve raw measurement bytes and their recorded SHA-256 values.
+runs/** -text whitespace=cr-at-eol
+runs/manifest.json text eol=lf
+*.docx binary
+*.pdf binary
+*.png binary
+*.mp4 binary

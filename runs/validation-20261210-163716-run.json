@@ -1,0 +1,29 @@
+{
+  "guidance": "sas",
+  "requested_cutoff_s": 100.0,
+  "telemetry": "validation-20261210-163716-telemetry.csv",
+  "events": "validation-20261210-163716-events.csv",
+  "script_sha256": {
+    "autopilot.py": "3768791b73062fd4da014b9a653c1387cb5f67d1815ea36c07bdb3eb1547e915",
+    "telemetry.py": "8f32886e09fcb5c3d94cbb2e273e847521700eac864b3af42307d0ca570ff276",
+    "validate_flight.py": "0a112332a3dcd13f673696515e301b71d82e64da37047c1eec9383a56c2054ca"
+  },
+  "started_at": "2026-12-10T16:37:16.320408+03:00",
+  "autopilot_exit_code": 0,
+  "finished_at": "2026-12-10T16:46:25.866776+03:00",
+  "postflight": {
+    "name": "Freedom 7 - Mercury-Redstone 3",
+    "situation": "landed",
+    "mass_kg": 693.9700317382812,
+    "crew_count": 1,
+    "part_count": 4,
+    "throttle": 0.0
+  },
+  "landed_save": "codex-validation-20261210-163716-landed",
+  "prelaunch_save": "codex-pad-20261210-163610",
+  "vab_file_snapshot": {
+    "path": "runs/validation-20261210-163716-vab.craft",
+    "sha256": "f830a5331eb3c5565c8592e5738797ec920002ef67bc5830b22f8b9aa542f3ac",
+    "note": "VAB saved file; runtime vessel was not exported as craft"
+  }
+}

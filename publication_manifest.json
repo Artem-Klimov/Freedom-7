@@ -1,0 +1,237 @@
+{
+  "prepared_on": "2026-12-14",
+  "working_source_commit": "22972df",
+  "scope": "Ready technical subset; final general report and slides not included.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 299,
+      "sha256": "3cafd18166a11caf2344bcd9c95788d0a37baac3da3d04bd2684e3e650be5dc6"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 53,
+      "sha256": "2d2ed7b3c29b86eb327869b3ace4b559fb28e14aa935937c173f2627fbc22972"
+    },
+    {
+      "path": "analyze_validation.py",
+      "bytes": 4661,
+      "sha256": "bafa594eea383ab026538a25e6e59f737d0e1d8501d17229372c4c738e4b6f41"
+    },
+    {
+      "path": "autopilot.py",
+      "bytes": 22970,
+      "sha256": "1b783623e9eb357b402e8556eb19eafd85a35411473ce3851cf1b473e609c7b5"
+    },
+    {
+      "path": "craft/Freedom 7 - Mercury-Redstone 3.craft",
+      "bytes": 69733,
+      "sha256": "d7caf448b0b294c4ce50f27fbd64e137228665954f17327cadc1f8e4b0990624"
+    },
+    {
+      "path": "docs/FLIGHT_CHECK.md",
+      "bytes": 6835,
+      "sha256": "51493c191126cd1d82b8b3e35b01ce8f9642e8a511df8e00ff918f14d95d1ae3"
+    },
+    {
+      "path": "docs/REPRODUCIBILITY.md",
+      "bytes": 15582,
+      "sha256": "4773551f1a9045266e6cdc6b6ae24d7b430c8ffc335d89b4be4602cab41faee5"
+    },
+    {
+      "path": "docs/ROCKET_PARAMETERS.md",
+      "bytes": 9583,
+      "sha256": "2107273765335ddcaade20ecb88a42cee6044dbf56e4cdbea84449fd4a4d11f8"
+    },
+    {
+      "path": "figures/validation-20261210-163716.png",
+      "bytes": 183495,
+      "sha256": "c615e74c2eb954f3cd8294205577c1ff7f73231fb00a475eaabbc73446473215"
+    },
+    {
+      "path": "launch.cmd",
+      "bytes": 77,
+      "sha256": "4e8c0368b382301a73bfbec5e6e3896b7ec601348858b6018d9f3fe28546d74f"
+    },
+    {
+      "path": "media/Freedom7_60s_AlanShepard.mp4",
+      "bytes": 52369113,
+      "sha256": "76799a058859ce05908178a339d5a40353588526e32f1c2837322c7b3fe74b05"
+    },
+    {
+      "path": "model/compare_full_flight.py",
+      "bytes": 6137,
+      "sha256": "f635384521dec10630155d06dabaeb0dc8d7d676066c6b01216d8c4979f7bf77"
+    },
+    {
+      "path": "model/Freedom7_KSP_Full_Flight_Model.docx",
+      "bytes": 153674,
+      "sha256": "32bc8852d19cf54e06bc440cb1848efdda872baf159f1e4fd0076f66db5de77f"
+    },
+    {
+      "path": "model/Freedom7_KSP_Full_Flight_Model.pdf",
+      "bytes": 337283,
+      "sha256": "cedd5c3c139af47fd97728a2900026cc84a75a7ff48b74e5f8b73a31a4dee5c9"
+    },
+    {
+      "path": "model/full_flight.py",
+      "bytes": 6899,
+      "sha256": "593f2931b9c8bf4282d2c3d41005e9abb3cf6321a4562f49f77a29a82b057d73"
+    },
+    {
+      "path": "model/FULL_FLIGHT_MODEL.md",
+      "bytes": 24437,
+      "sha256": "c51966a6797b0dba061bd4442aad0c565135c36d26a47b034ccb5ceb8cf5e1a5"
+    },
+    {
+      "path": "model/full_flight_parameters.json",
+      "bytes": 13799,
+      "sha256": "7911828170690eabf441f24696e4abecd533e71eabdc0a9e25d2fa86575ed7f6"
+    },
+    {
+      "path": "model/prepare_full_flight.py",
+      "bytes": 9120,
+      "sha256": "f57d5b3749919afb418d1ed2f6ad5f31d8e0d2a8d9e1ae50f9b27c3402711e5f"
+    },
+    {
+      "path": "model/README.md",
+      "bytes": 1722,
+      "sha256": "1b549f22f42ebec9ab3b8d5294cd4bfdf910b6dc5349d7ee44f0aae203d462f5"
+    },
+    {
+      "path": "model/results/comparison.csv",
+      "bytes": 1103808,
+      "sha256": "a73e02721d93e89f346288dbd463ade02169a827ed4032c6c0bfed82856a5c23"
+    },
+    {
+      "path": "model/results/comparison.json",
+      "bytes": 2576,
+      "sha256": "90dbcf547d69b2e708960b93c892da1447b001b93c5850b307c70952cc2af478"
+    },
+    {
+      "path": "model/results/errors.png",
+      "bytes": 70456,
+      "sha256": "0465bb0e61c62f5bfde7b9b18a8ce3ec01e731ee03da219f885df704a1a915d5"
+    },
+    {
+      "path": "model/results/full-flight.csv",
+      "bytes": 1829451,
+      "sha256": "e200b7811d2b2c42f28b9364092486fd41fd96237c25647fed938e0feef10228"
+    },
+    {
+      "path": "model/results/mass-thrust-load.png",
+      "bytes": 121209,
+      "sha256": "9ca0ffab2b10b300e3905ef9c1887fa331e61c1d76979e673ff984f1e9bc0644"
+    },
+    {
+      "path": "model/results/trajectory.png",
+      "bytes": 109776,
+      "sha256": "9c506ef5b77616e33f0d7b3e3106cb9be348f2814f13bb3e3eb767c80527aa09"
+    },
+    {
+      "path": "model/rocket_parameters.json",
+      "bytes": 5171,
+      "sha256": "c2c06acdad5fcb3ba661d64636f32320e1f9e799daf3ec8fbaf70fd068367f2e"
+    },
+    {
+      "path": "plot.py",
+      "bytes": 2990,
+      "sha256": "dcdb5dfb660fe273dd21ee9c1bd53dc37cbccec475947688b9aeed37c800fb02"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5113,
+      "sha256": "64c416b45a68b9b1cd01dcf3d9af06e6670fbbddc07a2ea4030e6e3934a4439f"
+    },
+    {
+      "path": "record.cmd",
+      "bytes": 68,
+      "sha256": "b8a082d9e5b02bbc728a5e26af7de63c9a6daa9eedf080e7d0a9d52a4dc5f0c7"
+    },
+    {
+      "path": "references/README.md",
+      "bytes": 2558,
+      "sha256": "a44ff7fb9b1724234ec11ff1298c1ff9046a63186177f8bb7316e2cfcedb4f15"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 46,
+      "sha256": "0001511d97864c8e107deab9c1e3f827e4263aebb3d46dc337f653e54a2318da"
+    },
+    {
+      "path": "run_python.cmd",
+      "bytes": 886,
+      "sha256": "208432f165170ba642f30c6978bebe861030bdbc3cfa157ba3efd0b4f60db329"
+    },
+    {
+      "path": "runs/flight-20261210-180347-summary.json",
+      "bytes": 1229,
+      "sha256": "dc7e5344813b3ce4615f1c0079fe74ad4f489eb75de7ce36d3bb1afbc8cb361a"
+    },
+    {
+      "path": "runs/manifest.json",
+      "bytes": 4039,
+      "sha256": "e314a78e4a15a9ecb7c3f472514b0fd93c8a538bb37cfefba538adb3b1ec7847"
+    },
+    {
+      "path": "runs/mr3-events-20261210-180347.csv",
+      "bytes": 1416,
+      "sha256": "5a47b5e56320d3c881358deb95c25a88f296b57f5ed3efb9c8e132dbaf6a41bd"
+    },
+    {
+      "path": "runs/validation-20261210-163716-events.csv",
+      "bytes": 1396,
+      "sha256": "0809245f1352660af9b2cb278ac946592cbafb218dbe259765ba79d18ace4092"
+    },
+    {
+      "path": "runs/validation-20261210-163716-run.json",
+      "bytes": 1165,
+      "sha256": "654be7f61d3570b50324ed2d63fcd5f636b5f822d0b45ea38b9c3e33e31b5934"
+    },
+    {
+      "path": "runs/validation-20261210-163716-summary.json",
+      "bytes": 1061,
+      "sha256": "78f10a0efd5cd0ade7c781d69acbca5f74da383846e1cd9fa60384048b0bdbf2"
+    },
+    {
+      "path": "runs/validation-20261210-163716-telemetry.csv",
+      "bytes": 616999,
+      "sha256": "cea67ab5a2cf6f95603f55e8f92b8ce4107f47c6d826e2442deeae72cad9ef5e"
+    },
+    {
+      "path": "runs/validation-20261210-163716-vab.craft",
+      "bytes": 76648,
+      "sha256": "f830a5331eb3c5565c8592e5738797ec920002ef67bc5830b22f8b9aa542f3ac"
+    },
+    {
+      "path": "runs/validation-20261213-222303-events.csv",
+      "bytes": 1399,
+      "sha256": "a5b28e700480b4ac497e9b0240e810b489c41255e25625aaba2fdf6f80cb1003"
+    },
+    {
+      "path": "runs/validation-20261213-222303-run.json",
+      "bytes": 607,
+      "sha256": "3408cbaf49cbb29417d42e0a72e63abb6d8af45f8a8c799d56c53cb57c57f399"
+    },
+    {
+      "path": "runs/validation-20261213-222303-telemetry.csv",
+      "bytes": 1066530,
+      "sha256": "7627d4e7b5c9bc8b9e4984b94a7e60ce333bf9c9a7c90eb2aed334cc15832380"
+    },
+    {
+      "path": "telemetry.py",
+      "bytes": 4245,
+      "sha256": "8f32886e09fcb5c3d94cbb2e273e847521700eac864b3af42307d0ca570ff276"
+    },
+    {
+      "path": "test_autopilot.py",
+      "bytes": 12748,
+      "sha256": "c2d7effd552c742c9093278de02b4282d4b169b7220d697dad46d199cb38c843"
+    },
+    {
+      "path": "validate_flight.py",
+      "bytes": 3209,
+      "sha256": "906b4a0b484a9b87a86713317dc08bdd3b04d03fa7df5342242513dded1f637e"
+    }
+  ]
+}

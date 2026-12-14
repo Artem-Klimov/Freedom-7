@@ -1,0 +1,31 @@
+{
+  "cutoff_s": 100.04,
+  "apogee_m": 41199.702309201355,
+  "apogee_event_s": 167.04,
+  "touchdown_s": 544.7,
+  "touchdown_state": "landed",
+  "pitch_ascent_min_deg": 88.53500366210938,
+  "pitch_ascent_max_deg": 89.6773681640625,
+  "max_roll_command_ascent": 0.0014796522445976734,
+  "max_g_ascent": 2.800920248031616,
+  "max_g_full_flight": 9.38304328918457,
+  "landing_vertical_speed_median_m_s": 5.939520409168635,
+  "liquid_fuel_used_before_separation_units": 589.9512329101562,
+  "sample_count": 2150,
+  "max_sampling_gap_s": 1.0600000000049477,
+  "telemetry_zero": "first stage-7 sample; may differ from launch command by sampling delay",
+  "events": {
+    "liftoff_command": 0.0,
+    "liftoff_detected": 1.56,
+    "booster_cutoff": 100.04,
+    "escape_tower_jettison": 100.04,
+    "capsule_separation": 110.88,
+    "apogee": 167.04,
+    "retrofire": 170.22,
+    "retropack_jettison": 230.96,
+    "drogue_command": 296.26,
+    "main_parachute_command": 325.48,
+    "landing_bag_command": 391.0,
+    "touchdown": 544.7
+  }
+}

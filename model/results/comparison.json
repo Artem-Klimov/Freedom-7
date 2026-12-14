@@ -1,0 +1,90 @@
+{
+  "status": "calibration/reconstruction on the SAME reference run; no independent validation",
+  "reference_run": "validation-20261213-222303",
+  "calibrated_parameters": [
+    "effective drag profiles",
+    "booster drag scale from cutoff speed",
+    "pressure from engine thrust",
+    "effective RCS flow"
+  ],
+  "assumptions": [
+    "prescribed control event times",
+    "approximate exponential density",
+    "ideal attitude tracking",
+    "phenomenological canopy inflation",
+    "prescribed landing terrain"
+  ],
+  "model": {
+    "apogee_m": 160855.2595081207,
+    "apogee_t_s": 314.9700000000408,
+    "contact_t_s": 721.4813384530444,
+    "contact_vertical_speed_m_s": -5.85145813318304,
+    "final_mass_kg": 693.7636609164712
+  },
+  "reference": {
+    "apogee_m": 161094.34023187088,
+    "apogee_t_s": 315.42,
+    "touchdown_t_s": 758.56
+  },
+  "errors": {
+    "altitude_m": {
+      "mae": 325.6004973938475,
+      "rmse": 494.6551203038467,
+      "max_abs": 1447.0348331976638,
+      "n": 3508
+    },
+    "vertical_speed_m_s": {
+      "mae": 7.870130711582533,
+      "rmse": 18.460672943337126,
+      "max_abs": 145.5224372784807,
+      "n": 3508
+    },
+    "surface_speed_m_s": {
+      "mae": 8.040562373152149,
+      "rmse": 18.530840319118397,
+      "max_abs": 145.84736900220895,
+      "n": 3508
+    },
+    "mass_kg": {
+      "mae": 0.332026901089061,
+      "rmse": 0.7378425601072021,
+      "max_abs": 2.2426824132726324,
+      "n": 3469
+    },
+    "thrust_n": {
+      "mae": 57.37577978118324,
+      "rmse": 2701.939316995267,
+      "max_abs": 159993.09375,
+      "n": 3508
+    },
+    "g_force_g": {
+      "mae": 0.0880440673828609,
+      "rmse": 0.4243575609008524,
+      "max_abs": 13.293228231915974,
+      "n": 3508
+    }
+  },
+  "step_refinement": {
+    "dt_0.1": {
+      "apogee_m": 160855.27274828998,
+      "apogee_t_s": 315.020000000006,
+      "contact_t_s": 721.5704978802975,
+      "contact_vertical_speed_m_s": -5.851458273293232,
+      "final_mass_kg": 693.7636937926962
+    },
+    "dt_0.05": {
+      "apogee_m": 160855.2595081207,
+      "apogee_t_s": 314.9700000000408,
+      "contact_t_s": 721.4813384530444,
+      "contact_vertical_speed_m_s": -5.85145813318304,
+      "final_mass_kg": 693.7636609164712
+    },
+    "dt_0.025": {
+      "apogee_m": 160855.25480662985,
+      "apogee_t_s": 314.96999999997377,
+      "contact_t_s": 721.5253144027039,
+      "contact_vertical_speed_m_s": -5.851458156108216,
+      "final_mass_kg": 693.7636663969231
+    }
+  }
+}
