@@ -10,8 +10,8 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 53,
-      "sha256": "2d2ed7b3c29b86eb327869b3ace4b559fb28e14aa935937c173f2627fbc22972"
+      "bytes": 47,
+      "sha256": "9576e342c680441fb1113c30cf6c5a6af4dece6fdf369defdcb27532cf2a96d3"
     },
     {
       "path": "analyze_validation.py",
@@ -85,8 +85,8 @@
     },
     {
       "path": "model/full_flight_parameters.json",
-      "bytes": 13799,
-      "sha256": "7911828170690eabf441f24696e4abecd533e71eabdc0a9e25d2fa86575ed7f6"
+      "bytes": 13129,
+      "sha256": "36fdd252fe538b745a919770894c0d1cbf5c8ba251f2b4d9d4047920ed20483f"
     },
     {
       "path": "model/prepare_full_flight.py",
@@ -95,8 +95,8 @@
     },
     {
       "path": "model/README.md",
-      "bytes": 1722,
-      "sha256": "1b549f22f42ebec9ab3b8d5294cd4bfdf910b6dc5349d7ee44f0aae203d462f5"
+      "bytes": 1704,
+      "sha256": "f49e49fc0a2a49e968b71bd7fcef13594bc90ef8c32995345f08f17f82b118c4"
     },
     {
       "path": "model/results/comparison.csv",
@@ -105,8 +105,8 @@
     },
     {
       "path": "model/results/comparison.json",
-      "bytes": 2576,
-      "sha256": "90dbcf547d69b2e708960b93c892da1447b001b93c5850b307c70952cc2af478"
+      "bytes": 2487,
+      "sha256": "383a5c9780c5e449a7004aae24d658a9c7494577d85c13540e2265e100599c8c"
     },
     {
       "path": "model/results/errors.png",
@@ -130,18 +130,18 @@
     },
     {
       "path": "model/rocket_parameters.json",
-      "bytes": 5171,
-      "sha256": "c2c06acdad5fcb3ba661d64636f32320e1f9e799daf3ec8fbaf70fd068367f2e"
+      "bytes": 5046,
+      "sha256": "dc5fbe0e0373895b4661a09de397f36f52726bedacc653c55375274beb0b1e1c"
     },
     {
       "path": "plot.py",
-      "bytes": 2990,
-      "sha256": "dcdb5dfb660fe273dd21ee9c1bd53dc37cbccec475947688b9aeed37c800fb02"
+      "bytes": 2921,
+      "sha256": "6544a4888bce052218d6f24c564b218a475b84a22938a5d315078a041344397b"
     },
     {
       "path": "README.md",
-      "bytes": 5113,
-      "sha256": "64c416b45a68b9b1cd01dcf3d9af06e6670fbbddc07a2ea4030e6e3934a4439f"
+      "bytes": 5061,
+      "sha256": "d51c11d2387c9b383883e9e760a26b80d5fe783e80b019fcf564219a2bdf18f1"
     },
     {
       "path": "record.cmd",
@@ -150,8 +150,8 @@
     },
     {
       "path": "references/README.md",
-      "bytes": 2558,
-      "sha256": "a44ff7fb9b1724234ec11ff1298c1ff9046a63186177f8bb7316e2cfcedb4f15"
+      "bytes": 2536,
+      "sha256": "d74754cafc6ef8901cdb2c4a583ca1a42b83ef1a11eabd6deff8fe61027d6b9f"
     },
     {
       "path": "requirements.txt",
@@ -170,8 +170,8 @@
     },
     {
       "path": "runs/manifest.json",
-      "bytes": 4039,
-      "sha256": "e314a78e4a15a9ecb7c3f472514b0fd93c8a538bb37cfefba538adb3b1ec7847"
+      "bytes": 3941,
+      "sha256": "36f5650c4708cffdd3898c6edd13ee88c87c7a38566f8b78f5db76a309130f03"
     },
     {
       "path": "runs/mr3-events-20261210-180347.csv",
@@ -220,8 +220,8 @@
     },
     {
       "path": "telemetry.py",
-      "bytes": 4245,
-      "sha256": "8f32886e09fcb5c3d94cbb2e273e847521700eac864b3af42307d0ca570ff276"
+      "bytes": 4144,
+      "sha256": "b6e78e03bc08eedd9d120d0194ad78f29cc25f2766ad2589055db57454b41dad"
     },
     {
       "path": "test_autopilot.py",
@@ -233,5 +233,6 @@
       "bytes": 3209,
       "sha256": "906b4a0b484a9b87a86713317dc08bdd3b04d03fa7df5342242513dded1f637e"
     }
-  ]
+  ],
+  "hash_scope": "Canonical Git blob bytes after text normalization. Raw runs preserve original bytes."
 }
