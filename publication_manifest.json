@@ -1,7 +1,8 @@
 {
-  "prepared_on": "2026-12-14",
-  "working_source_commit": "c3c0450",
-  "scope": "Ready technical subset; final general report and slides not included.",
+  "prepared_on": "2026-12-18",
+  "working_source_commit": "590158d2076321b719e37b77822634aab4ef568e",
+  "scope": "Completed general report (Word and PDF), flight data, rocket, telemetry, autopilot and fixed-parameter full-flight model. Presentation not included.",
+  "hash_basis": "Canonical staged Git blob bytes; manifest itself excluded.",
   "files": [
     {
       "path": ".gitattributes",
@@ -15,8 +16,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6127,
-      "sha256": "360a696064e2b1677d8e71be9f9b2c6a17350f69c700aeb477b7845ae17ccb90"
+      "bytes": 6411,
+      "sha256": "52c2d8dc056da1ac49ebe32780b7a3e3fe6aeb99695d606770db791155472736"
     },
     {
       "path": "analyze_validation.py",
@@ -244,6 +245,101 @@
       "sha256": "d74754cafc6ef8901cdb2c4a583ca1a42b83ef1a11eabd6deff8fe61027d6b9f"
     },
     {
+      "path": "report/Freedom7_Report.docx",
+      "bytes": 4453310,
+      "sha256": "7079062cd49c56bb8fd071733d4bdd51e2b125ef64874fd241799e9f7ef2f358"
+    },
+    {
+      "path": "report/Freedom7_Report.pdf",
+      "bytes": 1606865,
+      "sha256": "8441dbc70e58cbd9ce7f1e4fe87a818a768602e1d23fd7c3382d6c984994e3e6"
+    },
+    {
+      "path": "report/README.md",
+      "bytes": 3152,
+      "sha256": "70a7c5f1d38056ffb492c57df33272b62ca9e0423337fcb8d40d68b0bbca48ca"
+    },
+    {
+      "path": "report/REPORT.md",
+      "bytes": 67337,
+      "sha256": "79946acd51a39f98d04ddce266524977548f2ce758f116a0783836eaec8173b5"
+    },
+    {
+      "path": "report/build_report.py",
+      "bytes": 20379,
+      "sha256": "4b3e5135144a9a87baac6ddd3b9a8c6de63791776350f3902ff837bd2f64a5d6"
+    },
+    {
+      "path": "report/figures/cutoff_experiments.png",
+      "bytes": 64781,
+      "sha256": "c5f51fe4560a4025dcc58c2f254eaad4f48c4817130b515772c5f8261efbb150"
+    },
+    {
+      "path": "report/figures/descent_detail.png",
+      "bytes": 108851,
+      "sha256": "06dfbeef05320ad80aa18a39e058e5910eb283fcb5635c55444f54d464d7030e"
+    },
+    {
+      "path": "report/figures/errors.png",
+      "bytes": 69301,
+      "sha256": "79aad4f31efe415faeddbfe62c561582062407f923b7471ecea4d94a1f5bad42"
+    },
+    {
+      "path": "report/figures/flight_overview.png",
+      "bytes": 148063,
+      "sha256": "1f5f8c54e50fb390d4201aed7fba8b71a9e0a7860157c5d6617facd519d0402e"
+    },
+    {
+      "path": "report/figures/ksp_apogee.png",
+      "bytes": 1059310,
+      "sha256": "225b98a4caf9b4702ba6f6a6a542193cf9f3ccb67de0feac1f30f2e4ba5c9c80"
+    },
+    {
+      "path": "report/figures/ksp_chute.png",
+      "bytes": 985916,
+      "sha256": "fb83ac164ee5b98ea3a62fb6b9fcfbe0543b01d6c31884675e70058379b6b4cb"
+    },
+    {
+      "path": "report/figures/ksp_landed.png",
+      "bytes": 666265,
+      "sha256": "adc130bc3212a62ad76104142bea75c962b968b922f1ae8c4af216e826a93230"
+    },
+    {
+      "path": "report/figures/ksp_launch.png",
+      "bytes": 857340,
+      "sha256": "526f7d3c4735c41544ebe2647262a72fd9432e5b37f104430852eefb49680a4b"
+    },
+    {
+      "path": "report/figures/mass-thrust-load.png",
+      "bytes": 126496,
+      "sha256": "9fac38afd8a3ad82db541cb64e4ef93e82d40d924d325f41d8ba419ec20a20d3"
+    },
+    {
+      "path": "report/figures/nasa_acceleration.png",
+      "bytes": 16696,
+      "sha256": "38ce67d96cc0547316c59e05ae1b815a8d0e20e8e2ed1da33f554f44af99a940"
+    },
+    {
+      "path": "report/figures/nasa_flight_plan.png",
+      "bytes": 58838,
+      "sha256": "03f2c72bbad691fc06fe99a8b6500ce2a8cd1d2d800fe4eee9213499c952fb92"
+    },
+    {
+      "path": "report/figures/nasa_mercury.png",
+      "bytes": 26449,
+      "sha256": "3ccc7291290a2a4c25c3c77e37eb83933c0d81131d7bd525fed8d649716dc1ea"
+    },
+    {
+      "path": "report/figures/trajectory.png",
+      "bytes": 125566,
+      "sha256": "5dc4d413dc4e8e21fd60545628d6c00023bde1f2368f6559e4502833bd45e0db"
+    },
+    {
+      "path": "report/source_data.json",
+      "bytes": 863,
+      "sha256": "d4ad8a50d44e2e018e44a737a2a9ce77ec3ee6406dbb21c45d7f40705431cd5d"
+    },
+    {
       "path": "requirements.txt",
       "bytes": 46,
       "sha256": "0001511d97864c8e107deab9c1e3f827e4263aebb3d46dc337f653e54a2318da"
@@ -328,7 +424,5 @@
       "bytes": 3209,
       "sha256": "906b4a0b484a9b87a86713317dc08bdd3b04d03fa7df5342242513dded1f637e"
     }
-  ],
-  "hash_scope": "Canonical Git blob bytes after text normalization. Raw runs preserve original bytes.",
-  "primary_workflow": "Fixed constants (reference 100 s) -> simulated flight events -> selected telemetry comparison; no current-flight fitting."
+  ]
 }
