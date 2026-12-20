@@ -1,13 +1,12 @@
 """Сборка отчёта из предоставленного шаблона, исходных CSV и готового расчёта.
 
-Запуск: run_python.cmd report/build_report.py --template <main.docx>
+Запуск: scripts/run_python.cmd tools/build_report.py --template <main.docx>
 После сборки обновить поля в Word и экспортировать PDF.
 Исходный шаблон и NASA PDF не изменяются и не публикуются.
 """
 from pathlib import Path
 import argparse, csv, json, re, sys, copy, hashlib
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'.deps'))
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')

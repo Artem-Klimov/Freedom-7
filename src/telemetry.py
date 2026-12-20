@@ -74,7 +74,7 @@ def main():
     args = parser.parse_args()
     if not 0 < args.hz <= 20:
         parser.error("--hz must be greater than 0 and no more than 20")
-    path = args.out or Path(__file__).parent / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S.csv")
+    path = args.out or Path(__file__).resolve().parents[1] / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S.csv")
     try:
         import krpc
     except ImportError:

@@ -78,7 +78,7 @@ def main():
             ax.axvline(float(events[event]["t_s"]), color=color, linestyle="--", alpha=0.6, label=caption)
     axes[0, 0].legend(fontsize=8)
     fig.suptitle(f"Freedom 7 · проверка в KSP · {prefix.name}")
-    out = Path(__file__).parent / "figures" / (prefix.name + ".png")
+    out = Path(__file__).resolve().parents[1] / "figures" / (prefix.name + ".png")
     fig.savefig(out, dpi=160)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     print(out.resolve())

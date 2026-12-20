@@ -7,14 +7,13 @@ import math
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'.deps'))
 import numpy as np
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference-run',default='validation-20261213-222303')
-    parser.add_argument('--out',type=Path,default=ROOT/'model/full_flight_parameters.json')
+    parser.add_argument('--out',type=Path,default=ROOT/'model/archive/full_flight_parameters.json')
     args=parser.parse_args()
     folder=ROOT/'model'; run=ROOT/'runs'/f'{args.reference_run}-telemetry.csv'
     event_path=ROOT/'runs'/f'{args.reference_run}-events.csv'

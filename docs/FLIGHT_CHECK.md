@@ -54,13 +54,13 @@
 Вернуть ракету на старт, включить сервер kRPC. Для автоматической записи и запуска:
 
 ```powershell
-.\run_python.cmd validate_flight.py --launch --cutoff 100
+.\scripts\run_python.cmd src/validate_flight.py --launch --cutoff 100
 ```
 
 Для графика и сводки после завершения нового полёта подставить его имя:
 
 ```powershell
-.\run_python.cmd analyze_validation.py .\runs\validation-20261210-163716
+.\scripts\run_python.cmd src/analyze_validation.py .\runs\validation-20261210-163716
 ```
 
 Скрипт анализа отклоняет журналы с `abort` или без события посадки. Исходные CSV не меняет.

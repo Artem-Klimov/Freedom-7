@@ -20,9 +20,10 @@ def main():
     args = parser.parse_args()
     flight_args = ["--cutoff", str(args.cutoff), "--ascent-guidance", args.guidance]
     autopilot.parse_args(flight_args)
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
+    source = root / "src"
     if not args.launch:
-        return subprocess.call([sys.executable, str(root / "autopilot.py"), *flight_args])
+        return subprocess.call([sys.executable, str(source / "autopilot.py"), *flight_args])
 
     prefix = root / "runs" / ("validation-" + datetime.now().strftime("%Y%m%d-%H%M%S"))
     csv_path = Path(str(prefix) + "-telemetry.csv")
@@ -32,7 +33,7 @@ def main():
     metadata = {
         "guidance": args.guidance, "requested_cutoff_s": args.cutoff,
         "telemetry": csv_path.name, "events": events_path.name,
-        "script_sha256": {name: hashlib.sha256((root / name).read_bytes()).hexdigest()
+        "script_sha256": {"src/" + name: hashlib.sha256((source / name).read_bytes()).hexdigest()
                           for name in ("autopilot.py", "telemetry.py", "validate_flight.py")},
         "started_at": datetime.now().astimezone().isoformat(),
     }
@@ -43,7 +44,7 @@ def main():
     print(f"Validation: {prefix.name}", flush=True)
     with log_path.open("x", encoding="utf-8") as recorder_log:
         recorder = subprocess.Popen(
-            [sys.executable, str(root / "telemetry.py"), "--out", str(csv_path)],
+            [sys.executable, str(source / "telemetry.py"), "--out", str(csv_path)],
             cwd=root, env=env, stdout=recorder_log, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic() + 15
@@ -54,7 +55,7 @@ def main():
                     raise RuntimeError("Telemetry startup timed out; launch cancelled")
                 time.sleep(0.2)
             code = subprocess.call(
-                [sys.executable, str(root / "autopilot.py"), "--launch", *flight_args,
+                [sys.executable, str(source / "autopilot.py"), "--launch", *flight_args,
                  "--events", str(events_path), "--status-interval", "3"], cwd=root, env=env)
             metadata["autopilot_exit_code"] = code
             time.sleep(1)

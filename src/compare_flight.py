@@ -2,8 +2,8 @@
 import argparse,csv,hashlib,json,math,sys
 from datetime import datetime
 from pathlib import Path
-ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'.deps'));sys.path.insert(0,str(ROOT/'model'))
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'model'))
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')

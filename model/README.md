@@ -1,19 +1,29 @@
-# Расчёт с фиксированными параметрами
+# Актуальная модель полного полёта
 
-[Описание и форма Коши](FIXED_PARAMETERS_MODEL.md) · [Word](Freedom7_KSP_Fixed_Parameters_Model.docx) · [PDF](Freedom7_KSP_Fixed_Parameters_Model.pdf) · [Готовые проекты-ориентиры](EXAMPLES.md).
+Основная схема: фиксированные параметры → самостоятельный расчёт → CSV игры → графики и ошибки. Часть эффективных коэффициентов определена по отдельному опорному полёту 100 с; при сравнении с полётом 125 с она не меняется.
 
-Из корня проекта:
+| Файл | Назначение |
+| --- | --- |
+| [physics_constants.json](physics_constants.json) | Фиксированный набор fixed-ksp-bdb-v1 с происхождением чисел |
+| [fixed_flight.py](fixed_flight.py) | Самостоятельная траектория и собственные события |
+| [full_flight.py](full_flight.py) | Геометрия, силы, форма Коши, RK4, наблюдаемые величины |
+| [FIXED_PARAMETERS_MODEL.md](FIXED_PARAMETERS_MODEL.md) | Формулы, допущения и объяснение результата |
+| [Word](Freedom7_KSP_Fixed_Parameters_Model.docx), [PDF](Freedom7_KSP_Fixed_Parameters_Model.pdf) | Готовая глава модели |
+| [rocket_parameters.json](rocket_parameters.json) | Справочные измерения и источники параметров аппарата |
+| [freeze_reference_constants.py](freeze_reference_constants.py) | Явная подготовка набора по опорному опыту |
+| [prepare_full_flight.py](prepare_full_flight.py) | Отдельный инструмент калибровки выбранной записи |
+| [EXAMPLES.md](EXAMPLES.md) | Принципы, взятые из готовых проектов |
 
-```powershell
-.\compare_flight.cmd
-```
+## Повторить расчёт
 
-Выбирается последний завершённый полёт. Явный выбор: ` .\compare_flight.cmd --run runs/validation-20261213-222303-telemetry.csv --cutoff 125`.
+Из корня: `.\scripts\compare_flight.cmd --run runs\validation-20261213-222303-telemetry.csv --cutoff 125`.
 
-[physics_constants.json](physics_constants.json) содержит фиксированные параметры. [fixed_flight.py](fixed_flight.py) считает без CSV. [compare_flight.py](../compare_flight.py) отдельно читает игровые данные и строит сравнение. Апогей и команды спуска вычисляются моделью. Текущий CSV не меняет физику. Сопротивление определено по отдельному опорному полёту 100 с.
+Только модель, без измерений и игры: `.\scripts\run_python.cmd model\fixed_flight.py --cutoff 125 --out local\model-check`.
 
-[Графики](results/fixed-validation-20261213-222303/trajectory.png), [метрики](results/fixed-validation-20261213-222303/summary.json), [события](results/fixed-validation-20261213-222303/events-comparison.csv), [снимок констант](results/fixed-validation-20261213-222303/constants-snapshot.json). Для других запусков создаются отдельные папки.
+[Основные результаты](results/fixed-validation-20261213-222303/): model.csv, события, comparison.csv, summary.json, снимок констант и графики. Апогей модели 152,092 км против 161,094 км KSP; время контакта 817,81 с против 758,56 с. Уровень поверхности в модели взят из опорного опыта и отличается от места посадки.
 
-`freeze_reference_constants.py` — отдельная осознанная подготовка коэффициентов по опорному запуску. Сравнение её не вызывает. `test_fixed_model.py` проверяет, что изменение измерений не меняет расчётный CSV.
+## Предыдущая версия
 
-[Предыдущая калибровочная версия](FULL_FLIGHT_MODEL.md), `full_flight_parameters.json` и результаты непосредственно в `results/` сохранены отдельно. Они использовали измеренные команды и настройку по самому запуску 125 с. Не подменять ими результаты основной схемы.
+[archive](archive/README.md) содержит реконструкцию с калибровкой по самому опыту 125 с, её параметры и результаты. Режимы не смешиваем. Общие физические функции продолжают находиться в full_flight.py.
+
+Проверки: `.\scripts\test.cmd`. Численные коэффициенты и исходные CSV не меняем ради оформления или расположения файлов.

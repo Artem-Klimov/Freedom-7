@@ -441,7 +441,7 @@ def main():
             if not args.launch:
                 return 0
             stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-            path = args.events or Path(__file__).parent / "runs" / f"mr3-events-{stamp}.csv"
+            path = args.events or Path(__file__).resolve().parents[1] / "runs" / f"mr3-events-{stamp}.csv"
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("x", encoding="utf-8", newline="") as output:
                 writer = csv.writer(output)

@@ -7,18 +7,18 @@
 После подготовки ракеты и сервера kRPC открыть два окна PowerShell в папке проекта. В первом:
 
 ```powershell
-.\record.cmd
+.\scripts\record.cmd
 ```
 
 Во втором:
 
 ```powershell
-.\launch.cmd --cutoff 100
+.\scripts\launch.cmd --cutoff 100
 ```
 
-Или ` .\launch.cmd`, чтобы программа спросила время. Обёртки сами выбирают Python и подключают `.deps`, если папка есть. Саша и Дима могут использовать свой `.venv`/`venv`; если окружений нет, выбирается установленный Python. Зависимости по-прежнему должны быть установлены. Один запуск — один свежий CSV.
+Или ` .\scripts\launch.cmd`, чтобы программа спросила время. Обёртки сами выбирают Python. Сначала используется `.venv`, затем комплектный Python, старое `venv` и системные варианты. `.deps` подключается только к комплектному Python, чтобы не смешивать версии двоичных пакетов. Зависимости по-прежнему должны быть установлены. Один запуск — один свежий CSV.
 
-Для проверки скриптов без запуска двигателя: ` .\run_python.cmd autopilot.py --cutoff 100`. Полный самостоятельный тест с новой телеметрией: ` .\run_python.cmd validate_flight.py --launch --cutoff 100`. Без `--launch` тест только проверяет аппарат.
+Для проверки скриптов без запуска двигателя: ` .\scripts\run_python.cmd src/autopilot.py --cutoff 100`. Полный самостоятельный тест с новой телеметрией: ` .\scripts\run_python.cmd src/validate_flight.py --launch --cutoff 100`. Без `--launch` тест только проверяет аппарат.
 
 ## 1. Подготовить KSP
 
@@ -70,7 +70,7 @@ $kspPython = (Resolve-Path '.\.venv\Scripts\python.exe').Path
 В первом окне:
 
 ```powershell
-& $kspPython .\telemetry.py --out .\runs\new-test-telemetry.csv
+& $kspPython .\src\telemetry.py --out .\runs\new-test-telemetry.csv
 ```
 
 Скрипт ждёт полёт. Окно оставить открытым. Для каждого нового запуска придумываем новые имена файлов. `Ctrl+C` останавливает запись.
@@ -80,13 +80,13 @@ $kspPython = (Resolve-Path '.\.venv\Scripts\python.exe').Path
 Во втором окне сначала проверить ракету:
 
 ```powershell
-& $kspPython .\autopilot.py
+& $kspPython .\src\autopilot.py
 ```
 
 Эта команда только проверяет аппарат. Чтобы выбрать время выключения перед запуском:
 
 ```powershell
-& $kspPython .\autopilot.py --launch
+& $kspPython .\src\autopilot.py --launch
 ```
 
 Сначала появится подсказка:
@@ -121,13 +121,13 @@ $kspPython = (Resolve-Path '.\.venv\Scripts\python.exe').Path
 Для запуска без вопроса, сразу с выключением на 115-й секунде:
 
 ```powershell
-& $kspPython .\autopilot.py --launch --timed-cutoff --cutoff 115 --events .\runs\new-test-events.csv
+& $kspPython .\src\autopilot.py --launch --timed-cutoff --cutoff 115 --events .\runs\new-test-events.csv
 ```
 
 Для базового режима — выключить двигатель по прогнозу апогея:
 
 ```powershell
-& $kspPython .\autopilot.py --launch --apogee-cutoff --cutoff 142 --apogee-km 187.5 --events .\runs\new-baseline-events.csv
+& $kspPython .\src\autopilot.py --launch --apogee-cutoff --cutoff 142 --apogee-km 187.5 --events .\runs\new-baseline-events.csv
 ```
 
 Здесь **142 с — ограничение сверху**. Автопилот может выключить двигатель раньше, если прогноз апогея достиг 187,5 км. Реальное время смотрим в событии `booster_cutoff`.
@@ -139,7 +139,7 @@ $kspPython = (Resolve-Path '.\.venv\Scripts\python.exe').Path
 Игра для этого уже не нужна:
 
 ```powershell
-& $kspPython .\plot.py .\runs\baseline-telemetry.csv --out .\figures\baseline-overview.png
+& $kspPython .\src\plot.py .\runs\baseline-telemetry.csv --out .\figures\baseline-overview.png
 ```
 
 `plot.py` строит обзор по игровым данным. Расчётную модель и её сравнение с KSP ещё предстоит написать.

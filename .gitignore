@@ -6,3 +6,6 @@ __pycache__/
 ~$*
 
 /model/.reference100.json
+
+/local/
+/report/drafts/

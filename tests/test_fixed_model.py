@@ -2,8 +2,9 @@
 import copy,csv,hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
-ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'.deps'));sys.path.insert(0,str(ROOT/'model'))
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'src'))
+sys.path.insert(0,str(ROOT/'model'))
 from fixed_flight import simulate_fixed
 
 

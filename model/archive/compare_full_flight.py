@@ -1,8 +1,8 @@
 """Compare the calibrated model with its reference flight; report limits honestly."""
 import csv,json,sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'.deps'))
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'model'))
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -11,8 +11,8 @@ from full_flight import simulate,FIELDS,geometry,environment,rhs
 
 
 def main():
-    out=ROOT/'model/results';out.mkdir(exist_ok=True)
-    p=json.loads((ROOT/'model/full_flight_parameters.json').read_text(encoding='utf-8'))
+    out=ROOT/'model/archive/results';out.mkdir(exist_ok=True)
+    p=json.loads((ROOT/'model/archive/full_flight_parameters.json').read_text(encoding='utf-8'))
     model=np.array(simulate(p,.05));half=np.array(simulate(p,.025));coarse=np.array(simulate(p,.1))
     with (ROOT/'runs/validation-20261213-222303-telemetry.csv').open() as f:raw=list(csv.DictReader(f))
     t=np.array([float(r['t_s']) for r in raw])-p['clock']['recorder_minus_launch_s']
