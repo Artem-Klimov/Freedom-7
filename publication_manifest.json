@@ -1,8 +1,9 @@
 {
   "prepared_on": "2026-12-18",
-  "working_source_commit": "590158d2076321b719e37b77822634aab4ef568e",
-  "scope": "Completed general report (Word and PDF), flight data, rocket, telemetry, autopilot and fixed-parameter full-flight model. Presentation not included.",
-  "hash_basis": "Canonical staged Git blob bytes; manifest itself excluded.",
+  "working_source_commit": "e18efc22eb2757a94161972b6b388eeb26777a42",
+  "scope": "Completed report Word/PDF, flight code in src, launchers in scripts, tests, fixed model and preserved flight data. Report sources removed upstream remain excluded.",
+  "hash_basis": "Canonical Git blob bytes; manifest itself excluded.",
+  "upstream_cleanup_commit": "afbb284",
   "files": [
     {
       "path": ".gitattributes",
@@ -11,33 +12,13 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 74,
-      "sha256": "a933c2eccf8bfdcd086dda36f3dff83537ce0ecf8985c0bbd2c40956a04afdc9"
+      "bytes": 99,
+      "sha256": "9a9de26e9a4d2cc4657e09f9d47d8c8c36729cba618591ef96323ca158776480"
     },
     {
       "path": "README.md",
-      "bytes": 6411,
-      "sha256": "52c2d8dc056da1ac49ebe32780b7a3e3fe6aeb99695d606770db791155472736"
-    },
-    {
-      "path": "analyze_validation.py",
-      "bytes": 4661,
-      "sha256": "bafa594eea383ab026538a25e6e59f737d0e1d8501d17229372c4c738e4b6f41"
-    },
-    {
-      "path": "autopilot.py",
-      "bytes": 22970,
-      "sha256": "1b783623e9eb357b402e8556eb19eafd85a35411473ce3851cf1b473e609c7b5"
-    },
-    {
-      "path": "compare_flight.cmd",
-      "bytes": 156,
-      "sha256": "7574e2515c1fe7c10ada910c7fb96ccc5a85fa38285d4a603dbde13f00ac3809"
-    },
-    {
-      "path": "compare_flight.py",
-      "bytes": 11330,
-      "sha256": "7b79c38fccddb181667dfb489f672d41b0e6de1e345176e684d62d6c53b2409c"
+      "bytes": 3576,
+      "sha256": "15e282e9ddf2f842f8f82058c4e9ef62a94fcf0842c2efcb7bf6aa4f2302cd96"
     },
     {
       "path": "craft/Freedom 7 - Mercury-Redstone 3.craft",
@@ -45,29 +26,44 @@
       "sha256": "d7caf448b0b294c4ce50f27fbd64e137228665954f17327cadc1f8e4b0990624"
     },
     {
+      "path": "craft/README.md",
+      "bytes": 682,
+      "sha256": "d421b889707f6551ba8dd3e9c415db1942691d2e0aced9a4bc4f87d9641ebf3f"
+    },
+    {
       "path": "docs/FLIGHT_CHECK.md",
-      "bytes": 6835,
-      "sha256": "51493c191126cd1d82b8b3e35b01ce8f9642e8a511df8e00ff918f14d95d1ae3"
+      "bytes": 6859,
+      "sha256": "868daf625dbd6e561e3d0477aa9022c6c0096f82eb4179feac22edffae761a7d"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 582,
+      "sha256": "5c488087e2c1a4b62117e6438e4ccc9e58bad8cc37455c5a265e45c005b505b6"
     },
     {
       "path": "docs/REPRODUCIBILITY.md",
-      "bytes": 15582,
-      "sha256": "4773551f1a9045266e6cdc6b6ae24d7b430c8ffc335d89b4be4602cab41faee5"
+      "bytes": 15732,
+      "sha256": "ada33762a428aa8230c56965a064e6cc1f8e71d8439f35830062390904855b62"
     },
     {
       "path": "docs/ROCKET_PARAMETERS.md",
-      "bytes": 9682,
-      "sha256": "ff6d245e2a898aa38f0e20a4d2165f599fdbc741f946f9928ac39b59746ce7a1"
+      "bytes": 9690,
+      "sha256": "1069be5678ad1b75e9707d9bb5f14de23528426ec1bf9e24b14c46d223cd11d5"
+    },
+    {
+      "path": "docs/STRUCTURE.md",
+      "bytes": 5456,
+      "sha256": "3515f55ce53c6b22e3e35ddf9aecb6302972c73c567481c4740cc74fdf660d7c"
+    },
+    {
+      "path": "docs/STRUCTURE_MIGRATION.json",
+      "bytes": 2601,
+      "sha256": "9b1a8c5f8618236cff2e385628d020ef1060f0392b1368800497a6330327138a"
     },
     {
       "path": "figures/validation-20261210-163716.png",
       "bytes": 183495,
       "sha256": "c615e74c2eb954f3cd8294205577c1ff7f73231fb00a475eaabbc73446473215"
-    },
-    {
-      "path": "launch.cmd",
-      "bytes": 77,
-      "sha256": "4e8c0368b382301a73bfbec5e6e3896b7ec601348858b6018d9f3fe28546d74f"
     },
     {
       "path": "media/Freedom7_60s_AlanShepard.mp4",
@@ -81,13 +77,8 @@
     },
     {
       "path": "model/FIXED_PARAMETERS_MODEL.md",
-      "bytes": 16116,
-      "sha256": "4749ad574e8179dfc911c6ce40b68d532870a3bcd80008fab11b69f3cde1f1f8"
-    },
-    {
-      "path": "model/FULL_FLIGHT_MODEL.md",
-      "bytes": 24876,
-      "sha256": "cb0d55ac8b6da055a6f2421a588ee32d8828b1ff35db581330bf8bf020948a22"
+      "bytes": 16124,
+      "sha256": "0c32c1d9ef4778554b8d5072596567c756ccc695f6b8cab709f871a32c20130e"
     },
     {
       "path": "model/Freedom7_KSP_Fixed_Parameters_Model.docx",
@@ -100,24 +91,69 @@
       "sha256": "25f8c36f4727e3d71c0d681984193b315c4ff17b56b2f6ab13b2ffd7a6167dd6"
     },
     {
-      "path": "model/Freedom7_KSP_Full_Flight_Model.docx",
+      "path": "model/README.md",
+      "bytes": 3128,
+      "sha256": "3b8bf774ac51c15dc1da89030699b5cc92902548c6869e4284b655447d386475"
+    },
+    {
+      "path": "model/archive/FULL_FLIGHT_MODEL.md",
+      "bytes": 24895,
+      "sha256": "a41c923be4979beae1d7b9bdae5b2fcc8cb527d31d94ddf0c6d5d8819a74f777"
+    },
+    {
+      "path": "model/archive/Freedom7_KSP_Full_Flight_Model.docx",
       "bytes": 153674,
       "sha256": "32bc8852d19cf54e06bc440cb1848efdda872baf159f1e4fd0076f66db5de77f"
     },
     {
-      "path": "model/Freedom7_KSP_Full_Flight_Model.pdf",
+      "path": "model/archive/Freedom7_KSP_Full_Flight_Model.pdf",
       "bytes": 337283,
       "sha256": "cedd5c3c139af47fd97728a2900026cc84a75a7ff48b74e5f8b73a31a4dee5c9"
     },
     {
-      "path": "model/README.md",
-      "bytes": 2321,
-      "sha256": "8c73f90ba8b0352aaa38b6621bc0022c86b813b0f0b4dbcf2af69f829d7b2dd1"
+      "path": "model/archive/README.md",
+      "bytes": 1234,
+      "sha256": "5b86027e9ff2b28ffa0e40409a0f18495e0bf687f8763d3e0d844cc8d52bd50d"
     },
     {
-      "path": "model/compare_full_flight.py",
-      "bytes": 6137,
-      "sha256": "f635384521dec10630155d06dabaeb0dc8d7d676066c6b01216d8c4979f7bf77"
+      "path": "model/archive/compare_full_flight.py",
+      "bytes": 6153,
+      "sha256": "43889ac45ab2911a26c0505a94bfea68b8d46b484949f19d0dfbc87cfe0f6313"
+    },
+    {
+      "path": "model/archive/full_flight_parameters.json",
+      "bytes": 13129,
+      "sha256": "36fdd252fe538b745a919770894c0d1cbf5c8ba251f2b4d9d4047920ed20483f"
+    },
+    {
+      "path": "model/archive/results/comparison.csv",
+      "bytes": 1103808,
+      "sha256": "a73e02721d93e89f346288dbd463ade02169a827ed4032c6c0bfed82856a5c23"
+    },
+    {
+      "path": "model/archive/results/comparison.json",
+      "bytes": 2487,
+      "sha256": "383a5c9780c5e449a7004aae24d658a9c7494577d85c13540e2265e100599c8c"
+    },
+    {
+      "path": "model/archive/results/errors.png",
+      "bytes": 70456,
+      "sha256": "0465bb0e61c62f5bfde7b9b18a8ce3ec01e731ee03da219f885df704a1a915d5"
+    },
+    {
+      "path": "model/archive/results/full-flight.csv",
+      "bytes": 1829451,
+      "sha256": "e200b7811d2b2c42f28b9364092486fd41fd96237c25647fed938e0feef10228"
+    },
+    {
+      "path": "model/archive/results/mass-thrust-load.png",
+      "bytes": 121209,
+      "sha256": "9ca0ffab2b10b300e3905ef9c1887fa331e61c1d76979e673ff984f1e9bc0644"
+    },
+    {
+      "path": "model/archive/results/trajectory.png",
+      "bytes": 109776,
+      "sha256": "9c506ef5b77616e33f0d7b3e3106cb9be348f2814f13bb3e3eb767c80527aa09"
     },
     {
       "path": "model/fixed_flight.py",
@@ -131,13 +167,8 @@
     },
     {
       "path": "model/full_flight.py",
-      "bytes": 6899,
-      "sha256": "593f2931b9c8bf4282d2c3d41005e9abb3cf6321a4562f49f77a29a82b057d73"
-    },
-    {
-      "path": "model/full_flight_parameters.json",
-      "bytes": 13129,
-      "sha256": "36fdd252fe538b745a919770894c0d1cbf5c8ba251f2b4d9d4047920ed20483f"
+      "bytes": 6921,
+      "sha256": "d9e025c7e26dc73d0f910b2eb29dc520f0abc6fe58eb3ec8506bbc6344066088"
     },
     {
       "path": "model/physics_constants.json",
@@ -146,23 +177,8 @@
     },
     {
       "path": "model/prepare_full_flight.py",
-      "bytes": 9481,
-      "sha256": "ba685dc0b81ac070e9168d16a5711f2891a9741a8020f09a8e370a6dc2d141b1"
-    },
-    {
-      "path": "model/results/comparison.csv",
-      "bytes": 1103808,
-      "sha256": "a73e02721d93e89f346288dbd463ade02169a827ed4032c6c0bfed82856a5c23"
-    },
-    {
-      "path": "model/results/comparison.json",
-      "bytes": 2487,
-      "sha256": "383a5c9780c5e449a7004aae24d658a9c7494577d85c13540e2265e100599c8c"
-    },
-    {
-      "path": "model/results/errors.png",
-      "bytes": 70456,
-      "sha256": "0465bb0e61c62f5bfde7b9b18a8ce3ec01e731ee03da219f885df704a1a915d5"
+      "bytes": 9452,
+      "sha256": "68ad7057b3b363185f3d6e4026a15dad344143721b34eb79dcdbef2b23491b2a"
     },
     {
       "path": "model/results/fixed-validation-20261213-222303/comparison.csv",
@@ -210,39 +226,9 @@
       "sha256": "5dc4d413dc4e8e21fd60545628d6c00023bde1f2368f6559e4502833bd45e0db"
     },
     {
-      "path": "model/results/full-flight.csv",
-      "bytes": 1829451,
-      "sha256": "e200b7811d2b2c42f28b9364092486fd41fd96237c25647fed938e0feef10228"
-    },
-    {
-      "path": "model/results/mass-thrust-load.png",
-      "bytes": 121209,
-      "sha256": "9ca0ffab2b10b300e3905ef9c1887fa331e61c1d76979e673ff984f1e9bc0644"
-    },
-    {
-      "path": "model/results/trajectory.png",
-      "bytes": 109776,
-      "sha256": "9c506ef5b77616e33f0d7b3e3106cb9be348f2814f13bb3e3eb767c80527aa09"
-    },
-    {
       "path": "model/rocket_parameters.json",
       "bytes": 5046,
       "sha256": "dc5fbe0e0373895b4661a09de397f36f52726bedacc653c55375274beb0b1e1c"
-    },
-    {
-      "path": "plot.py",
-      "bytes": 2921,
-      "sha256": "6544a4888bce052218d6f24c564b218a475b84a22938a5d315078a041344397b"
-    },
-    {
-      "path": "record.cmd",
-      "bytes": 68,
-      "sha256": "b8a082d9e5b02bbc728a5e26af7de63c9a6daa9eedf080e7d0a9d52a4dc5f0c7"
-    },
-    {
-      "path": "references/README.md",
-      "bytes": 2536,
-      "sha256": "d74754cafc6ef8901cdb2c4a583ca1a42b83ef1a11eabd6deff8fe61027d6b9f"
     },
     {
       "path": "report/Freedom7_Report.docx",
@@ -253,21 +239,6 @@
       "path": "report/Freedom7_Report.pdf",
       "bytes": 1606865,
       "sha256": "8441dbc70e58cbd9ce7f1e4fe87a818a768602e1d23fd7c3382d6c984994e3e6"
-    },
-    {
-      "path": "report/README.md",
-      "bytes": 3152,
-      "sha256": "70a7c5f1d38056ffb492c57df33272b62ca9e0423337fcb8d40d68b0bbca48ca"
-    },
-    {
-      "path": "report/REPORT.md",
-      "bytes": 67337,
-      "sha256": "79946acd51a39f98d04ddce266524977548f2ce758f116a0783836eaec8173b5"
-    },
-    {
-      "path": "report/build_report.py",
-      "bytes": 20379,
-      "sha256": "4b3e5135144a9a87baac6ddd3b9a8c6de63791776350f3902ff837bd2f64a5d6"
     },
     {
       "path": "report/figures/cutoff_experiments.png",
@@ -335,19 +306,9 @@
       "sha256": "5dc4d413dc4e8e21fd60545628d6c00023bde1f2368f6559e4502833bd45e0db"
     },
     {
-      "path": "report/source_data.json",
-      "bytes": 863,
-      "sha256": "d4ad8a50d44e2e018e44a737a2a9ce77ec3ee6406dbb21c45d7f40705431cd5d"
-    },
-    {
       "path": "requirements.txt",
       "bytes": 46,
       "sha256": "0001511d97864c8e107deab9c1e3f827e4263aebb3d46dc337f653e54a2318da"
-    },
-    {
-      "path": "run_python.cmd",
-      "bytes": 886,
-      "sha256": "208432f165170ba642f30c6978bebe861030bdbc3cfa157ba3efd0b4f60db329"
     },
     {
       "path": "runs/flight-20261210-180347-summary.json",
@@ -405,24 +366,94 @@
       "sha256": "7627d4e7b5c9bc8b9e4984b94a7e60ce333bf9c9a7c90eb2aed334cc15832380"
     },
     {
-      "path": "telemetry.py",
-      "bytes": 4144,
-      "sha256": "b6e78e03bc08eedd9d120d0194ad78f29cc25f2766ad2589055db57454b41dad"
+      "path": "scripts/README.md",
+      "bytes": 1112,
+      "sha256": "8dc4e8a3ffbcaaeca0682fa633467944a6fcebf99c92c341529fa520e743a173"
     },
     {
-      "path": "test_autopilot.py",
-      "bytes": 12748,
-      "sha256": "c2d7effd552c742c9093278de02b4282d4b169b7220d697dad46d199cb38c843"
+      "path": "scripts/compare_flight.cmd",
+      "bytes": 191,
+      "sha256": "5153637f7feccc2edb67b42ab952d75a22c1d9bcc7e56627b02b81e2085e1e20"
     },
     {
-      "path": "test_fixed_model.py",
-      "bytes": 3364,
-      "sha256": "483a8fe0429030276a9bba34d8df6b344de4d8489a8d91f597d16269d9074310"
+      "path": "scripts/launch.cmd",
+      "bytes": 97,
+      "sha256": "2dfcf393192615356ba3648af5eea9d40a01e6b7b374a19fd6cf047cb2d89e22"
     },
     {
-      "path": "validate_flight.py",
-      "bytes": 3209,
-      "sha256": "906b4a0b484a9b87a86713317dc08bdd3b04d03fa7df5342242513dded1f637e"
+      "path": "scripts/record.cmd",
+      "bytes": 88,
+      "sha256": "9f93a2e44a1a8f827f7366f167847cdecca59d74b227b5e2bedfedb75750fa35"
+    },
+    {
+      "path": "scripts/run_python.cmd",
+      "bytes": 1094,
+      "sha256": "7f278871d332a95f463042b4e5883b51ac75350299e08bd7d6542bda7b446666"
+    },
+    {
+      "path": "scripts/test.cmd",
+      "bytes": 91,
+      "sha256": "a5450c5b4495101fc19b53d14619ae1244cf8821a59482509fe39db9ec5e969b"
+    },
+    {
+      "path": "src/README.md",
+      "bytes": 1081,
+      "sha256": "b55f5e271e218b6bd4c03419426372d133b877a457fc73afc2221fc951c96225"
+    },
+    {
+      "path": "src/analyze_validation.py",
+      "bytes": 4675,
+      "sha256": "a363022e17cbc0d758b5464b72e66174501aeaa0840772edf381188aeb116a59"
+    },
+    {
+      "path": "src/autopilot.py",
+      "bytes": 22984,
+      "sha256": "e2339e0a13c359301f721167594c15dbe51075e79829d1b8780051168398e716"
+    },
+    {
+      "path": "src/compare_flight.py",
+      "bytes": 11297,
+      "sha256": "b53730106d2663a30af2a73645dfbb3af2d0be75516fcbfc85ef6098dd276a61"
+    },
+    {
+      "path": "src/plot.py",
+      "bytes": 2921,
+      "sha256": "6544a4888bce052218d6f24c564b218a475b84a22938a5d315078a041344397b"
+    },
+    {
+      "path": "src/telemetry.py",
+      "bytes": 4158,
+      "sha256": "7fbc5dcd9c785586b7690614540c4e7652719eb304624d209bee783c553bb755"
+    },
+    {
+      "path": "src/validate_flight.py",
+      "bytes": 3256,
+      "sha256": "18c03ced7af88399797688f8978664b6430df0170dda7c62dc637772229e4263"
+    },
+    {
+      "path": "tests/README.md",
+      "bytes": 573,
+      "sha256": "c53111c509ea71514f87384f2fdb93912d5af29e5393b6536cb9047c425a4ce9"
+    },
+    {
+      "path": "tests/test_autopilot.py",
+      "bytes": 12853,
+      "sha256": "af22f09245f18cddf34a3495a32c3b819f6ddaa85776031c6e0cab7d03e21546"
+    },
+    {
+      "path": "tests/test_fixed_model.py",
+      "bytes": 3366,
+      "sha256": "247a17729936f43701b5c275eb5dd5a39f199f63d664556c65138db62f01da93"
+    },
+    {
+      "path": "tools/README.md",
+      "bytes": 415,
+      "sha256": "98fe75652b860a56dfdf3bf40610fc729b19d264332b4dab176a0a329decfb15"
+    },
+    {
+      "path": "Информация/README.md",
+      "bytes": 2673,
+      "sha256": "34acd9740884cf0ad6f96b6c7a2a90a20ea9ef1562214aa470de8a28608c01bf"
     }
   ]
 }
