@@ -10,100 +10,17 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:28px 20px 60px}h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:5px 0 12px}h2{font-size:24px;line-height:1.3;margin:10px 0 18px}h3{font-size:18px;margin:20px 0 8px}p{margin:10px 0}a{color:var(--accent);overflow-wrap:anywhere}button,input,select,textarea{font:inherit}button{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer}button:hover{background:var(--soft)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted)}.intro{max-width:850px}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:22px;margin-top:22px}aside{align-self:start;position:sticky;top:15px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}label{display:block;font-weight:600;margin:12px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:var(--panel)}textarea{min-height:110px;resize:vertical}nav{max-height:59vh;overflow:auto;margin-top:15px}nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 10px;font-size:14px}nav button[aria-current=true]{border-color:var(--accent);background:var(--soft);font-weight:600}.tag{font-size:13px;font-weight:600;color:var(--muted)}.question{font-size:18px}.question li{margin:9px 0}.formula,pre{font:15px/1.65 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:14px;border-radius:8px}.hint{border-left:3px solid var(--accent);padding-left:14px}details{margin:18px 0}summary{cursor:pointer;font-weight:600;color:var(--accent)}.answers{padding-top:8px}.options{display:grid;gap:8px;margin:10px 0}.options button{text-align:left}.options button[data-result=correct]{border-color:var(--ok);color:var(--ok)}.options button[data-result=wrong]{border-color:var(--bad);color:var(--bad)}.feedback{min-height:26px}.source-list{padding-left:20px}.source-list li{margin:4px 0}.status{font-size:14px;margin-top:12px}.progress{height:7px;background:var(--line);border-radius:10px;margin:9px 0;overflow:hidden}.progress span{display:block;height:100%;background:var(--ok);width:0}.rate[aria-pressed=true]{background:var(--soft);border-color:var(--accent);font-weight:600}.footer{margin-top:24px;font-size:13px;color:var(--muted)}.print-only{display:none}[hidden]{display:none!important}.exam-label{padding:10px 0;font-weight:600}.notice{font-size:14px;margin-top:10px}.toolbar{margin-top:20px}#printable article{break-before:page}#printable article:first-child{break-before:auto}
 @media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static}nav{max-height:200px}.panel{padding:17px}}
 @media print{body{background:white;color:black;font-size:11pt}main{max-width:none;padding:0}.no-print,.layout{display:none!important}.print-only{display:block}h1{font-size:24pt}a{color:black}pre,.formula{background:none;border:1px solid #aaa}h2,h3{break-after:avoid}}
-@media screen {
-  :root { color-scheme: dark; --bg:#080808; --panel:#101010; --fg:#f4f4f4;
-    --muted:#a9a9a9; --line:#474747; --accent:#fff; --soft:#202020;
-    --ok:#fff; --bad:#c4c4c4; }
-  body { background:#151515; font:15px/1.6 system-ui,sans-serif; }
-  main { max-width:1100px; margin:clamp(0px,3vw,34px) auto; padding:0;
-    background:var(--bg); border:1px solid #303030; }
-  header, .layout, .footer { padding-inline:clamp(18px,4.2vw,52px); }
-  .masthead, .hero, .flight-stats { border-bottom:1px dotted var(--line); }
-  .masthead { display:flex; justify-content:space-between; align-items:center;
-    gap:16px; padding-block:17px; }
-  .mono, .tag, button, #position { font-family:ui-monospace,Consolas,monospace; }
-  .mark { color:var(--fg); font-weight:800; letter-spacing:.12em; }
-  .jump { font-size:12px; text-decoration:none; text-transform:uppercase; }
-  a:hover { text-decoration:underline; }
-  .hero { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
-    gap:24px; align-items:center; padding-block:clamp(32px,6vw,67px); }
-  .hero h1 { margin:16px 0 12px; line-height:1.04; font-size:clamp(27px,4.3vw,53px); }
-  .hero h1 .subtitle { display:block; font-size:.55em; margin-top:.76em; font-weight:600; }
-  .pixel-title { display:block; font-family:ui-monospace,Consolas,monospace; font-weight:900; }
-  .pixel-title > canvas { width:min(100%,9.1em); height:auto; display:block; image-rendering:pixelated; }
-  .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden;
-    clip-path:inset(50%); white-space:nowrap; }
-  .intro { max-width:37ch; color:var(--muted); }
-  .hero-art { margin:0; align-self:center; min-width:0; }
-  .hero-art canvas { display:block; width:100%; height:auto; }
-  .hero-art figcaption { display:flex; justify-content:space-between; gap:8px;
-    border-top:1px dotted var(--line); padding-top:9px; font-size:11px; color:var(--muted); }
-  .flight-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:20px 0; }
-  .stat { display:flex; flex-direction:column; padding-inline:clamp(8px,2vw,20px); }
-  .stat:first-child { padding-left:0; }
-  .stat + .stat { border-left:1px dotted var(--line); }
-  .stat strong { font:700 clamp(19px,3.8vw,33px)/1.2 ui-monospace,Consolas,monospace; }
-  .stat span { color:var(--muted); font-size:12px; margin-top:5px; }
-  header .notice { color:var(--muted); font-size:12px; margin:13px 0 0; }
-  .layout { grid-template-columns:minmax(235px, .75fr) minmax(0, 2fr);
-    gap:clamp(16px,3vw,30px); padding-top:24px; margin-top:0; }
-  .panel { border:1px solid #383838; border-radius:0; padding:clamp(15px,2.4vw,27px); }
-  .tag { text-transform:uppercase; font-size:11px; letter-spacing:.12em; }
-  #ticket-title { font-size:clamp(22px,3.4vw,34px); letter-spacing:-.02em; }
-  #ticket-title::after { display:block; content:""; width:25px; height:2px; margin-top:14px; background:var(--fg); }
-  button, input, select, textarea { border-radius:0; }
-  button { font-size:13px; padding:8px 11px; }
-  button.primary { color:#080808; }
-  button.primary:hover { color:var(--fg); }
-  nav button { background:transparent; border:0; border-top:1px dotted var(--line);
-    margin:0; font-family:inherit; font-size:13px; }
-  nav button[aria-current=true] { border-color:#fff; color:#080808; background:#fff; }
-  #reset { margin-top:14px; background:transparent; color:var(--muted); }
-  .options button { font-family:inherit; font-size:14px; }
-  .options button[data-result] { opacity:1; }
-  .options button[data-result=correct]::after { content:" ✓"; }
-  .options button[data-result=wrong]::after { content:" ×"; }
-  .rate[aria-pressed=true] { background:#fff; color:#080808; }
-  .progress, .formula, pre { border-radius:0; }
-  .progress { height:4px; }
-  details { margin:0; border-top:1px dotted var(--line); padding:12px 0; }
-  details details { margin-top:8px; }
-  .exam-label:empty { padding:0; }
-  #ticket-meta { margin-top:16px; }
-  .footer { padding-block:18px; border-top:1px dotted var(--line); margin-bottom:0; }
-}
-@media screen and (max-width:760px) {
-  .layout, .hero { grid-template-columns:1fr; }
-  .hero { gap:16px; }
-  .hero-art { width:min(100%,420px); }
-  .hero h1 .subtitle { font-size:.7em; }
-  nav { max-height:155px; }
-}
 </style>
 </head>
 <body><main>
 <header class="no-print">
-<div class="masthead mono"><span class="mark">MR–3 / FREEDOM</span><a class="jump" href="#trainer">Все билеты ↓</a></div>
-<div class="hero">
-<div>
-<div class="tag">Техническая часть проекта</div>
-<h1><span class="pixel-title"><span id="title-text">FREEDOM 7</span><canvas id="pixel-title" aria-hidden="true" hidden></canvas></span><span class="subtitle">Подготовка к защите</span></h1>
-<p class="intro">Ответь вслух за 1–2 минуты, затем открой разбор и проверь себя.</p>
+<div class="tag">АРТЁМ · ПРОГРАММНАЯ И ТЕХНИЧЕСКАЯ ЧАСТЬ</div>
+<h1>Freedom 7: подготовка к защите</h1>
+<p class="intro">28 билетов по вашему коду и данным. Сначала ответь вслух за 1–2 минуты, затем открой ответ, реши контрольный вопрос и отметь, что нужно повторить. Это тренировочные вопросы, а не утверждённые билеты преподавателя.</p>
 <div class="row toolbar"><button class="primary" id="random">Случайный билет</button><button id="exam">Экзамен: 3 билета</button><button id="repeat">Повторить отмеченное</button><button id="print">Печать всех билетов / PDF</button></div>
-</div>
-<figure class="hero-art">
-<canvas id="mission-art" width="520" height="340" role="img" aria-label="Графическая схема капсулы Freedom 7 и её суборбитальной траектории"></canvas>
-<figcaption class="mono"><span>MR–3 · Профиль полёта</span><span>Схема</span></figcaption>
-</figure>
-</div>
-<div class="flight-stats" aria-label="Параметры тренажёра и основного запуска">
-<div class="stat"><strong>28</strong><span>билетов</span></div>
-<div class="stat"><strong>125 с</strong><span>таймер отсечки в основном запуске</span></div>
-<div class="stat"><strong>161,1 км</strong><span>апогей в KSP</span></div>
-</div>
 <p class="notice" id="storage-note">Работает без интернета. Отметки и заметки сохраняются только в этом браузере; ссылки на код требуют интернета.</p>
 </header>
-<div class="layout no-print" id="trainer">
+<div class="layout no-print">
 <aside class="panel">
 <strong>Твои билеты</strong>
 <div class="status" id="progress-text" aria-live="polite"></div><div class="progress" role="progressbar" aria-label="Билеты, отмеченные как изученные" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0" id="progress"><span id="progress-bar"></span></div>
@@ -197,101 +114,6 @@ function buildPrint(){const host=$('printable');host.replaceChildren(el('h1','Fr
 $('print').onclick=()=>{buildPrint();window.print();};
 window.addEventListener('beforeprint',buildPrint);
 render();
-})();
-</script>
-<script>
-(() => {
-  const title = document.getElementById('pixel-title');
-  const glyphs = {
-    F:['11111','10000','10000','11110','10000','10000','10000'],
-    R:['11110','10001','10001','11110','10100','10010','10001'],
-    E:['11111','10000','10000','11110','10000','10000','11111'],
-    D:['11110','10001','10001','10001','10001','10001','11110'],
-    O:['01110','10001','10001','10001','10001','10001','01110'],
-    M:['10001','11011','10101','10101','10001','10001','10001'],
-    7:['11111','00001','00010','00100','01000','01000','01000'],
-    ' ':['00000','00000','00000','00000','00000','00000','00000']
-  };
-  const titleText = document.getElementById('title-text');
-  const letters = titleText.textContent;
-  title.width = letters.length * 6 - 1;
-  title.height = 7;
-  const pixels = title.getContext('2d');
-  if (pixels) {
-    pixels.fillStyle = '#f4f4f4';
-    [...letters].forEach((letter, column) => {
-      glyphs[letter].forEach((row, y) => [...row].forEach((value, x) => {
-        if (value === '1') pixels.fillRect(column * 6 + x, y, 1, 1);
-      }));
-    });
-    titleText.classList.add('visually-hidden');
-    title.hidden = false;
-  }
-
-  const art = document.getElementById('mission-art').getContext('2d');
-  if (!art) return;
-  function line(points, stroke, weight = 1, closed = false, fill = null) {
-    art.beginPath();
-    points.forEach(([x, y], i) => i ? art.lineTo(x, y) : art.moveTo(x, y));
-    if (closed) art.closePath();
-    if (fill) {
-      art.fillStyle = fill;
-      art.fill();
-    }
-    art.strokeStyle = stroke;
-    art.lineWidth = weight;
-    art.stroke();
-  }
-  function cross(x, y, size, color) {
-    line([[x-size,y],[x+size,y]], color);
-    line([[x,y-size],[x,y+size]], color);
-  }
-  // Plotting grid and a schematic flight arc.
-  for (let x = 30; x <= 490; x += 23) line([[x,27],[x,308]], '#1a1a1a');
-  for (let y = 31; y <= 308; y += 23) line([[28,y],[495,y]], '#1a1a1a');
-  line([[28,290],[491,290]], '#565656');
-  art.setLineDash([4, 7]);
-  art.beginPath();
-  art.moveTo(51, 290);
-  art.bezierCurveTo(101, 182, 170, 52, 248, 57);
-  art.bezierCurveTo(367, 57, 444, 158, 474, 290);
-  art.strokeStyle = '#bdbdbd';
-  art.stroke();
-  line([[248,57],[248,291]], '#696969');
-  art.setLineDash([]);
-  cross(248, 57, 7, '#ededed');
-  cross(51, 290, 5, '#a0a0a0');
-  cross(474, 290, 5, '#a0a0a0');
-  for (let i=0; i<27; i++) {
-    const x = 40 + (i*163)%444, y = 29 + (i*79)%245;
-    cross(x, y, i%3===0 ? 3 : 1, i%3===0 ? '#757575' : '#383838');
-  }
-  art.fillStyle = '#b7b7b7';
-  art.font = '12px Consolas, monospace';
-  art.fillText('APOGEE', 174, 45);
-  art.fillText('T+0', 37, 313);
-  art.fillText('TOUCHDOWN', 420, 313);
-  // Faceted Mercury capsule with a wide heat shield and narrow nose.
-  art.save();
-  art.translate(300, 184);
-  art.rotate(Math.PI / 5.2);
-  const rim = [[-65,45],[-42,57],[12,62],[56,54],[68,39],[50,29],[-51,27]];
-  line(rim, '#c2c2c2', 1.6, true, '#333');
-  const panels = [
-    { points:[[-65,42],[-24,-53],[-9,-60],[-42,48]], fill:'#3f3f3f' },
-    { points:[[-42,48],[-9,-60],[11,-61],[12,55]], fill:'#777' },
-    { points:[[12,55],[11,-61],[28,-52],[57,46]], fill:'#b0b0b0' },
-    { points:[[57,46],[28,-52],[36,-40],[68,37]], fill:'#575757' },
-    { points:[[-24,-53],[-17,-85],[-7,-94],[-9,-60]], fill:'#7a7a7a' },
-    { points:[[-9,-60],[-7,-94],[9,-95],[11,-61]], fill:'#b2b2b2' },
-    { points:[[11,-61],[9,-95],[21,-87],[28,-52]], fill:'#4c4c4c' }
-  ];
-  for (const {points, fill} of panels) line(points, '#dedede', 1.1, true, fill);
-  line([[-65,42],[-42,48],[12,55],[57,46],[68,37]], '#f0f0f0', 1.8);
-  line([[-22,-9],[-6,-15],[8,-13],[9,9],[-10,9],[-27,6]], '#ddd', 1, true, '#252525');
-  line([[-11,-51],[-31,36],[6,44]], '#cdcdcd');
-  line([[16,-48],[46,38],[20,45]], '#d9d9d9');
-  art.restore();
 })();
 </script>
 </body>
