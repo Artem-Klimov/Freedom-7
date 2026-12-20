@@ -50,10 +50,6 @@
       "new": "scripts/run_python.cmd"
     },
     {
-      "old": "report/build_report.py",
-      "new": "tools/build_report.py"
-    },
-    {
       "old": "model/FULL_FLIGHT_MODEL.md",
       "new": "model/archive/FULL_FLIGHT_MODEL.md"
     },
@@ -96,6 +92,16 @@
     {
       "old": "model/results/errors.png",
       "new": "model/archive/results/errors.png"
+    },
+    {
+      "old": "references/README.md",
+      "new": "Информация/README.md"
     }
+  ],
+  "upstream_deletions_preserved": [
+    "report/README.md",
+    "report/REPORT.md",
+    "report/build_report.py",
+    "report/source_data.json"
   ]
 }

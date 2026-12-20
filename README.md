@@ -15,7 +15,7 @@
 | Ракета KSP | [craft](craft/README.md) |
 | Готовый отчёт | [Word](report/Freedom7_Report.docx), [PDF](report/Freedom7_Report.pdf) |
 | Инструкции и параметры аппарата | [docs](docs/README.md) |
-| Источники NASA, KSP и библиотек | [references](references/README.md) |
+| Источники NASA, KSP и библиотек | [Источники](Информация/README.md) |
 | Сборка документов и видео | [tools](tools/README.md) |
 | Прежняя калибровка | [model/archive](model/archive/README.md) |
 
