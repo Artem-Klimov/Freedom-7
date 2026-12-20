@@ -51,7 +51,7 @@
       "apogee_event_altitude_m": 161094.36420298868,
       "touchdown_s": 758.56,
       "touchdown_state": "landed",
-      "model_role": "Reference calibration flight; full_flight model uses prescribed events and fitted drag, not independent validation.",
+      "model_role": "Held-out validation flight for the current fixed model, calibrated on a separate 100 s flight. The archived full_flight model instead used this 125 s flight for calibration with prescribed events and fitted drag.",
       "snapshot_note": "No exact VAB snapshot archived for this run.",
       "telemetry": {
         "path": "runs/validation-20261213-222303-telemetry.csv",
