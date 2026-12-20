@@ -11,7 +11,7 @@
 | Проверки программы | [tests](tests/README.md) |
 | Физическая модель и константы | [model](model/README.md) |
 | Основные графики и ошибки | [model/results/fixed-validation-20261213-222303](model/results/fixed-validation-20261213-222303/) |
-| Исходные данные полётов | [runs/manifest.json](runs/manifest.json) |
+| Исходные данные полётов | [runs: описание всех файлов](runs/README.md) |
 | Ракета KSP | [craft](craft/README.md) |
 | Готовый отчёт | [Word](report/Freedom7_Report.docx), [PDF](report/Freedom7_Report.pdf) |
 | Инструкции и параметры аппарата | [docs](docs/README.md) |
