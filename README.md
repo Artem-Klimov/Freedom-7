@@ -19,8 +19,6 @@
 | Сборка документов и видео | [tools](tools/README.md) |
 | Прежняя калибровка | [model/archive](model/archive/README.md) |
 
-Подробная [карта проекта и переезда файлов](docs/STRUCTURE.md). Старые пути сопоставлены с новыми в [STRUCTURE_MIGRATION.json](docs/STRUCTURE_MIGRATION.json).
-
 ## Как запустить
 
 Из корня проекта:
@@ -39,7 +37,7 @@
 .\scripts\run_python.cmd src\validate_flight.py --launch --cutoff 125
 ```
 
-Для нового компьютера: Python 3.10+, `py -3 -m venv .venv`, затем `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Для игры нужны KSP 1.12.3, BDB 1.14.0, kRPC 0.5.4 и дополнения из [инструкции](docs/REPRODUCIBILITY.md).
+Для нового компьютера: Python 3.10+, `py -3 -m venv .venv`, затем `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Для игры нужны KSP 1.12.3, BDB 1.14.0, kRPC 0.5.4 и дополнения из [инструкции](<docs/(del)REPRODUCIBILITY.md>).
 
 ## Какой результат основной
 

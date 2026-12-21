@@ -12,7 +12,6 @@
 | [rocket_parameters.json](rocket_parameters.json) | Справочные измерения и источники параметров аппарата |
 | [freeze_reference_constants.py](freeze_reference_constants.py) | Явная подготовка набора по опорному опыту |
 | [prepare_full_flight.py](prepare_full_flight.py) | Отдельный инструмент калибровки выбранной записи |
-| [EXAMPLES.md](EXAMPLES.md) | Принципы, взятые из готовых проектов |
 
 ## Повторить расчёт
 
