@@ -1,6 +1,6 @@
 # Проверки программы
 
-Из корня: `.\scripts\test.cmd`.
+Из корня: `python -m unittest discover -s tests -v`.
 
 - [test_autopilot.py](test_autopilot.py) — 25 проверок ввода, управления, схемы телеметрии и диагностики.
 - [test_fixed_model.py](test_fixed_model.py) — 4 проверки самостоятельности модели, событий, шага и массы.

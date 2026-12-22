@@ -3,7 +3,7 @@ import argparse,csv,hashlib,json,math,sys
 from datetime import datetime
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'model'))
+sys.path.insert(0,str(ROOT/'model/programming'))
 from run_storage import resolve_run_file
 import numpy as np
 import matplotlib
@@ -80,7 +80,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run',help='CSV path or run prefix')
     parser.add_argument('--latest',action='store_true',help='latest completed recorded flight')
-    parser.add_argument('--constants',type=Path,default=ROOT/'model/physics_constants.json')
+    parser.add_argument('--constants',type=Path,default=ROOT/'model/physics/physics_constants.json')
     parser.add_argument('--cutoff',type=float,help='requested launch setting; else read prelaunch run metadata')
     parser.add_argument('--events',type=Path)
     parser.add_argument('--time-offset',type=float)
@@ -96,7 +96,7 @@ def main(argv=None):
     meta=json.loads(meta_path.read_text(encoding='utf-8-sig')) if meta_path!=telemetry and meta_path.exists() else {}
     cutoff=args.cutoff if args.cutoff is not None else meta.get('requested_cutoff_s')
     if cutoff is None:parser.error('Specify --cutoff: no prelaunch timer setting in run metadata')
-    out=args.out or ROOT/'model/results'/f'fixed-{prefix}'
+    out=args.out or ROOT/'model/physics/results'/f'fixed-{prefix}'
     before=args.constants.read_bytes();constants=json.loads(before.decode('utf-8-sig'))
     # Crucial separation: only fixed constants and declared controls enter this calculation.
     # Фиксированный расчёт получает только константы, отсечку, шаг и при необходимости заранее

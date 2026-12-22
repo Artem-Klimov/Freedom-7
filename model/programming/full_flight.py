@@ -173,9 +173,9 @@ def simulate(p, dt=0.05, max_time=1200):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--parameters',type=Path,default=Path(__file__).parent/'archive/full_flight_parameters.json')
+    parser.add_argument('--parameters',type=Path,default=Path(__file__).resolve().parents[1]/'physics/results/calibration/full_flight_parameters.json')
     parser.add_argument('--dt',type=float,default=0.05)
-    parser.add_argument('--out',type=Path,default=Path(__file__).parent/'archive/results/full-flight.csv')
+    parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'physics/results/calibration/full-flight.csv')
     args=parser.parse_args()
     if not 0<args.dt<=0.2: parser.error('Use 0 < dt <= 0.2 seconds for parachute stability')
     p=json.loads(args.parameters.read_text(encoding='utf-8'));rows=simulate(p,args.dt)

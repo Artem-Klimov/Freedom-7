@@ -1,14 +1,14 @@
 """Explicit one-time preparation of versioned constants from the 100 s reference."""
 import copy,json,math,subprocess,sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 
 
 # Явная подготовка фиксированного набора по отдельному опорному полёту 100 с. Обычное сравнение этот
 # инструмент не вызывает.
 def main():
-    temporary=ROOT/'model/.reference100.json'
-    subprocess.run([sys.executable,str(ROOT/'model/prepare_full_flight.py'),
+    temporary=ROOT/'model/physics/.reference100.json'
+    subprocess.run([sys.executable,str(ROOT/'model/programming/prepare_full_flight.py'),
                     '--reference-run','validation-20261210-163716','--out',str(temporary)],check=True)
     p=json.loads(temporary.read_text(encoding='utf-8'))
     # Берём только параметры среды, аппарата и аэродинамики, не копируем измеренные времена событий.
@@ -44,7 +44,7 @@ def main():
         'initial':'100 s reference site height and initial conditions; ground height is a scenario assumption.'}
     # Сохраняем версию, происхождение и хеши исходников констант; изменение этого файла — отдельная
     # осознанная калибровка.
-    path=ROOT/'model/physics_constants.json'
+    path=ROOT/'model/physics/physics_constants.json'
     path.write_bytes((json.dumps(frozen,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     print('Written fixed reference constants:',path)
 

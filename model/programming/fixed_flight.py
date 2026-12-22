@@ -93,11 +93,11 @@ def write_model(folder,rows,events):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--constants',type=Path,default=Path(__file__).with_name('physics_constants.json'))
+    parser.add_argument('--constants',type=Path,default=Path(__file__).resolve().parents[1]/'physics/physics_constants.json')
     parser.add_argument('--cutoff',type=float,default=125)
     parser.add_argument('--dt',type=float,default=.05)
     parser.add_argument('--ground-altitude',type=float)
-    parser.add_argument('--out',type=Path,default=Path('model/results/fixed-125'))
+    parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'physics/results/fixed-125')
     args=parser.parse_args();constants=json.loads(args.constants.read_text(encoding='utf-8'))
     rows,events,_=simulate_fixed(constants,args.cutoff,args.dt,args.ground_altitude)
     write_model(args.out,rows,events)

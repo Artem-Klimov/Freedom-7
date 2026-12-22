@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 import sys
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'src'))
 from run_storage import resolve_run_file
 import numpy as np
@@ -17,9 +17,9 @@ import numpy as np
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference-run',default='validation-20261213-222303')
-    parser.add_argument('--out',type=Path,default=ROOT/'model/archive/full_flight_parameters.json')
+    parser.add_argument('--out',type=Path,default=ROOT/'model/physics/results/calibration/full_flight_parameters.json')
     args=parser.parse_args()
-    folder=ROOT/'model'; run=resolve_run_file(args.reference_run)
+    run=resolve_run_file(args.reference_run)
     event_path=run.with_name(run.name.replace('-telemetry.csv','-events.csv'))
     with run.open(encoding='utf-8-sig') as f:raw=list(csv.DictReader(f))
     with event_path.open(encoding='utf-8-sig') as f:events=list(csv.DictReader(f))

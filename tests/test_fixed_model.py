@@ -4,14 +4,14 @@ from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-sys.path.insert(0,str(ROOT/'model'))
+sys.path.insert(0,str(ROOT/'model/programming'))
 from fixed_flight import simulate_fixed
 
 
 class FixedModelTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.path=ROOT/'model/physics_constants.json'
+        cls.path=ROOT/'model/physics/physics_constants.json'
         cls.raw=cls.path.read_bytes();cls.p=json.loads(cls.raw)
 
     # Проверяем независимость решателя: запрещаем обычное открытие файлов, проверяем неизменность
