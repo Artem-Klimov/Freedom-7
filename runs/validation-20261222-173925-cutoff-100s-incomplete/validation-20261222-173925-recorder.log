@@ -1,0 +1,1 @@
+Install the kRPC Python client: python -m pip install krpc==0.5.4

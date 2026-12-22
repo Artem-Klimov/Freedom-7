@@ -4,23 +4,30 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 
 
+# Явная подготовка фиксированного набора по отдельному опорному полёту 100 с. Обычное сравнение этот
+# инструмент не вызывает.
 def main():
     temporary=ROOT/'model/.reference100.json'
     subprocess.run([sys.executable,str(ROOT/'model/prepare_full_flight.py'),
                     '--reference-run','validation-20261210-163716','--out',str(temporary)],check=True)
     p=json.loads(temporary.read_text(encoding='utf-8'))
+    # Берём только параметры среды, аппарата и аэродинамики, не копируем измеренные времена событий.
     frozen={key:copy.deepcopy(p[key]) for key in ['body','atmosphere','initial','masses','main_engine','retro','aerodynamics']}
     frozen.update(version='fixed-ksp-bdb-v1',mode='fixed_constants',
         empirical_reference_run='validation-20261210-163716',
         empirical_reference_sha256=p['sources_sha256'],
         note='Hardware and environment parameters are fixed; effective drag was identified on the SEPARATE 100 s reference. No 125 s measurements or recorded event times are stored here.')
+    # Фиксируем номинальный массовый расход BDB вместо расхода, подогнанного по выбранному полёту.
     frozen['main_engine']['flow_kg_s']=p['main_engine']['nominal_flow_kg_s']
     frozen['main_engine']['flow_note']='Fixed nominal BDB flow, not estimated from the compared flight.'
     frozen['initial']['note']='Initial conditions and default flat ground from the separate 100 s reference. Override ground explicitly for a different known terrain; no compared-flight data is read.'
     # Mass at booster separation is a fixed payload characteristic, not a jump fitted per run.
     for key in ['booster_drop_kg','final_kg']:frozen['masses'].pop(key,None)
+    # Удаляем зависимости и цель старой калибровки, привязанные к измерениям отдельного полёта.
     frozen['aerodynamics'].pop('capsule_cds_by_altitude',None)
     frozen['aerodynamics'].pop('cutoff_speed_calibration_target_m_s',None)
+    # Продолжаем профиль давления выше области опорных измерений экспонентой. Это приближение, не
+    # текущая телеметрия.
     pressure=frozen['atmosphere']['pressure_atm_table'][:-1]
     last_h,last_p=pressure[-1]
     for h in range(int(last_h)+500,70000,500):pressure.append([h,last_p*math.exp(-(h-last_h)/5600)])
@@ -35,6 +42,8 @@ def main():
         'aerodynamics':'Effective coefficients and drag scale calibrated ONLY on the separate 100 s reference; outside its speed range constant endpoint extrapolation.',
         'inflation':'Fixed phenomenological time constants, not literal BDB drag coefficients.',
         'initial':'100 s reference site height and initial conditions; ground height is a scenario assumption.'}
+    # Сохраняем версию, происхождение и хеши исходников констант; изменение этого файла — отдельная
+    # осознанная калибровка.
     path=ROOT/'model/physics_constants.json'
     path.write_bytes((json.dumps(frozen,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     print('Written fixed reference constants:',path)

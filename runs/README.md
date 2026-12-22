@@ -15,6 +15,13 @@
 | [validation-20261222-130805-cutoff-125s](validation-20261222-130805-cutoff-125s/) | 125 с | Завершён |
 | [flight-20261222-133358-cutoff-125s-incomplete](flight-20261222-133358-cutoff-125s-incomplete/) | 125 с | Незавершённый журнал |
 | [validation-20261222-133547-cutoff-125s](validation-20261222-133547-cutoff-125s/) | 125 с | Завершён |
+| [flight-20261222-144320-cutoff-115s-incomplete](flight-20261222-144320-cutoff-115s-incomplete/) | 115 с | Прерван, только журнал |
+| [validation-20261222-144348-cutoff-115s](validation-20261222-144348-cutoff-115s/) | 115 с | Завершён |
+| [validation-20261222-173523-cutoff-125s-incomplete](validation-20261222-173523-cutoff-125s-incomplete/) | 125 с | Незавершён, телеметрии нет |
+| [validation-20261222-173925-cutoff-100s-incomplete](validation-20261222-173925-cutoff-100s-incomplete/) | 100 с | Незавершён, телеметрии нет |
+| [validation-20261222-174025-cutoff-125s-incomplete](validation-20261222-174025-cutoff-125s-incomplete/) | 125 с | Незавершён, телеметрии нет |
+| [validation-20261222-174200-cutoff-100s-incomplete](validation-20261222-174200-cutoff-100s-incomplete/) | 100 с | Незавершён, телеметрии нет |
+| [validation-20261222-174303-cutoff-100s](validation-20261222-174303-cutoff-100s/) | 100 с | Завершён |
 
 Новый полный полёт: `python .\src\validate_flight.py --launch --cutoff 125`. По завершении диагностический график и сводка автоматически строятся в его папке. Для повторного анализа: `python .\src\analyze_validation.py .\runs\validation-20261222-133547-cutoff-125s`.
 

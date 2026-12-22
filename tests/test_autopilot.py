@@ -13,6 +13,7 @@ import autopilot
 import telemetry
 
 
+# Тесты ввода и приоритетов причин отсечки без запуска настоящей игры.
 class CutoffSelectionTests(unittest.TestCase):
     def select(self, argv, answers):
         args = autopilot.parse_args(argv)
@@ -84,6 +85,8 @@ class CutoffSelectionTests(unittest.TestCase):
         self.assertEqual(autopilot.cutoff_reason(args, 90, 0, 100000), "fuel_depleted")
 
 
+# Проверки имитаций управления: SAS до зажигания, сохранение контроллера и очистка команд при
+# остановке.
 class AscentGuidanceTests(unittest.TestCase):
     def test_same_vessel_rebind_keeps_engaged_controller(self):
         mission = autopilot.Mission.__new__(autopilot.Mission)
@@ -144,6 +147,7 @@ class AscentGuidanceTests(unittest.TestCase):
         self.assertTrue(control.sas)
 
 
+# Проверяем соответствие потоков kRPC схеме CSV, в том числе расположение столбцов ресурсов.
 class TelemetrySchemaTests(unittest.TestCase):
     def test_attitude_columns_keep_existing_resources_in_place(self):
         flight = SimpleNamespace(mean_altitude=1000, vertical_speed=10, speed=12,
@@ -177,6 +181,8 @@ class TelemetrySchemaTests(unittest.TestCase):
         self.assertEqual(row["roll_input"], 0.3)
 
 
+# Проверка вывода, единиц, ограничения частоты, измерения крена и журналирования отказов на
+# имитациях.
 class ConsoleTelemetryTests(unittest.TestCase):
     def make_mission(self):
         mission = autopilot.Mission.__new__(autopilot.Mission)
