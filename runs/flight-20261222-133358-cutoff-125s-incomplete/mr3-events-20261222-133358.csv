@@ -1,3 +1,0 @@
-t_s,event,altitude_m,speed_m_s,vertical_speed_m_s,predicted_apogee_m,stage_before,detail
-0.0,liftoff_command,79.00363025709521,0.003337886414901604,0.0033376423130441193,79.00363082869444,8,ascent_guidance=sas; cutoff_s=125; timed_cutoff=True; pitch=None
-1.42,liftoff_detected,81.30074440850876,3.0864378639498566,3.0852940958543114,81.78858421300538,7,

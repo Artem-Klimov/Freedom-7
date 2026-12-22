@@ -1,10 +1,10 @@
 {
   "schema_version": 2,
   "prepared_date": "2026-12-07",
-  "description": "Existing selected KSP runs. Raw inputs preserved. Event times start at launch command; telemetry times start at recorder connection.",
+  "description": "Selected completed KSP runs at 100, 115 and 125 seconds. Event times start at launch command; telemetry times start at recorder connection.",
   "historical_flight": "Freedom 7 / Mercury-Redstone 3",
   "body": "Kerbin",
-  "warning": "November flights do not have exact script/craft snapshots. The December validation includes script hashes, a saved VAB file snapshot and postflight checks. Baseline repeat is not a fourth independent cutoff regime.",
+  "warning": "The 100 s run is the separate reference experience for fixed model parameters; 125 s is the primary validation flight. Other runs are archived locally, not used as active run inputs.",
   "runs": [
     {
       "id": "validation-100-20261210",
@@ -48,191 +48,6 @@
       }
     },
     {
-      "id": "validation-20261213-222303",
-      "cutoff_mode": "timer",
-      "guidance": "sas",
-      "requested_cutoff_or_upper_limit_s": 125,
-      "actual_cutoff_event_s": 125.1,
-      "apogee_event_s": 315.42,
-      "apogee_event_altitude_m": 161094.36420298868,
-      "touchdown_s": 758.56,
-      "touchdown_state": "landed",
-      "model_role": "Held-out validation flight for the current fixed model, calibrated on a separate 100 s flight. The archived full_flight model instead used this 125 s flight for calibration with prescribed events and fitted drag.",
-      "snapshot_note": "No exact VAB snapshot archived for this run.",
-      "telemetry": {
-        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-telemetry.csv",
-        "sha256": "7627d4e7b5c9bc8b9e4984b94a7e60ce333bf9c9a7c90eb2aed334cc15832380",
-        "bytes": 1066530
-      },
-      "events": {
-        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-events.csv",
-        "sha256": "a5b28e700480b4ac497e9b0240e810b489c41255e25625aaba2fdf6f80cb1003",
-        "bytes": 1399
-      },
-      "metadata": {
-        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-run.json",
-        "sha256": "3408cbaf49cbb29417d42e0a72e63abb6d8af45f8a8c799d56c53cb57c57f399",
-        "bytes": 607
-      },
-      "directory": "runs/validation-20261213-222303-cutoff-125s",
-      "summary": {
-        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-summary.json",
-        "sha256": "4c2608c504603c0bd1929046d531a5bfef2ffbc1e0f4e132c21b9f90e8dba2f2",
-        "bytes": 1066
-      },
-      "diagnostic_plot": {
-        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303.png",
-        "sha256": "3ec54f2090f8ef381f92cc1442f623118525ed22debfd26c692fa639e078d75e",
-        "bytes": 179266
-      }
-    },
-    {
-      "id": "flight-20261210-180347",
-      "cutoff_mode": "timer",
-      "guidance": "sas",
-      "requested_cutoff_or_upper_limit_s": 142,
-      "actual_cutoff_event_s": 129.9,
-      "cutoff_detail": "fuel_depleted; requested_time_s=142",
-      "apogee_event_s": 362.48,
-      "apogee_event_altitude_m": 206968.35066761856,
-      "touchdown_s": 866.76,
-      "touchdown_state": "splashed",
-      "data_coverage": "events_only",
-      "telemetry_status": "not_found_in_project",
-      "events": {
-        "path": "runs/flight-20261210-180347-cutoff-142s/mr3-events-20261210-180347.csv",
-        "sha256": "5a47b5e56320d3c881358deb95c25a88f296b57f5ed3efb9c8e132dbaf6a41bd",
-        "bytes": 1416
-      },
-      "summary": {
-        "path": "runs/flight-20261210-180347-cutoff-142s/flight-20261210-180347-summary.json",
-        "sha256": "dc7e5344813b3ce4615f1c0079fe74ad4f489eb75de7ce36d3bb1afbc8cb361a",
-        "bytes": 1229
-      },
-      "directory": "runs/flight-20261210-180347-cutoff-142s"
-    },
-    {
-      "id": "validation-20261222-130805",
-      "directory": "runs/validation-20261222-130805-cutoff-125s",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 125,
-      "events": {
-        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-events.csv",
-        "sha256": "0b88fe1314ea78dea9f74ad2cb5b9a90e1182fe21be8ba89b310397aa54c2ba4",
-        "bytes": 1406
-      },
-      "data_coverage": "telemetry_and_events",
-      "actual_cutoff_event_s": 125.0,
-      "apogee_event_s": 314.68,
-      "touchdown_s": 749.44,
-      "validation": "completed",
-      "telemetry": {
-        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-telemetry.csv",
-        "sha256": "0303189a2a8fb7ffd832973707ff7aed5cd5f1837892fa0f5871235d430d39b5",
-        "bytes": 1059960
-      },
-      "metadata": {
-        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-run.json",
-        "sha256": "40baff6a6e58b8af544c1c4f30d95516594a93bbf3c5bf4a7a27eadb9ed2af43",
-        "bytes": 619
-      },
-      "summary": {
-        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-summary.json",
-        "sha256": "b24ee96136687e5d5a367ec4ac7c82ed7292b2f7b556fbc03ee6a74d9713ebdc",
-        "bytes": 1062
-      },
-      "recorder_log": {
-        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-recorder.log",
-        "sha256": "b96eb832ec14b4da23e34edbcc03dde0339f369e6a3df475ddd5cdade3512478",
-        "bytes": 202
-      },
-      "diagnostic_plot": {
-        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805.png",
-        "sha256": "6834cdce113d5189d610204d886103b6afec1efe7dbf45debc7eec45bfe9f698",
-        "bytes": 181157
-      }
-    },
-    {
-      "id": "validation-20261222-133547",
-      "directory": "runs/validation-20261222-133547-cutoff-125s",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 125,
-      "events": {
-        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-events.csv",
-        "sha256": "bf62becb60e0cd54729e2f7ee1f4541502d74e8200f2376c9d77625a332be67d",
-        "bytes": 1407
-      },
-      "data_coverage": "telemetry_and_events",
-      "actual_cutoff_event_s": 125.08,
-      "apogee_event_s": 315.38,
-      "touchdown_s": 751.68,
-      "validation": "completed",
-      "telemetry": {
-        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-telemetry.csv",
-        "sha256": "c86fba0edf97c9d3769877433342cc3204eeea5640d56f79e483b6cad0ecd491",
-        "bytes": 1058731
-      },
-      "metadata": {
-        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-run.json",
-        "sha256": "3630b0f17f98752e892eaeee4c4b5760b743bb37d168d34ff3d2bb9d1d54e8fe",
-        "bytes": 619
-      },
-      "summary": {
-        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-summary.json",
-        "sha256": "9d5ea00ecfa57342039b4ad9ae2ae973926dde5e4d8e4a82fe8926c67eac3bef",
-        "bytes": 1063
-      },
-      "recorder_log": {
-        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-recorder.log",
-        "sha256": "7e136a534cb2c9a257d6991449848bd90f870998799b2e94ca6e2b50713aff38",
-        "bytes": 202
-      },
-      "diagnostic_plot": {
-        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547.png",
-        "sha256": "2caaa515f1542db5ca588e1773bc1d42cfaf5ffb0aa6a4c5d51cf27dfab28120",
-        "bytes": 180016
-      }
-    },
-    {
-      "id": "flight-20261222-130533",
-      "directory": "runs/flight-20261222-130533-cutoff-125s-incomplete",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 125,
-      "events": {
-        "path": "runs/flight-20261222-130533-cutoff-125s-incomplete/mr3-events-20261222-130533.csv",
-        "sha256": "e715337de16782be5a1a3193077f3a8a5abdead034bebc4426be3faf13cfbddd",
-        "bytes": 415
-      },
-      "data_coverage": "events_only",
-      "validation": "aborted"
-    },
-    {
-      "id": "flight-20261222-133358",
-      "directory": "runs/flight-20261222-133358-cutoff-125s-incomplete",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 125,
-      "events": {
-        "path": "runs/flight-20261222-133358-cutoff-125s-incomplete/mr3-events-20261222-133358.csv",
-        "sha256": "9386e684514a3936b91a1297e9be35062c4720a43df6cf90aac5574a09ebd540",
-        "bytes": 357
-      },
-      "data_coverage": "events_only",
-      "validation": "incomplete event log"
-    },
-    {
-      "id": "flight-20261222-144320",
-      "directory": "runs/flight-20261222-144320-cutoff-115s-incomplete",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 115,
-      "events": {
-        "path": "runs/flight-20261222-144320-cutoff-115s-incomplete/flight-20261222-144320-events.csv",
-        "sha256": "dd947c84b8fb3348c459dd198a9b6cb903a6844c98bf6a8e8d77511e7c59a25b",
-        "bytes": 415
-      },
-      "data_coverage": "events_only",
-      "validation": "aborted"
-    },
-    {
       "id": "validation-20261222-144348",
       "directory": "runs/validation-20261222-144348-cutoff-115s",
       "cutoff_mode": "timer",
@@ -274,118 +89,44 @@
       "validation": "completed"
     },
     {
-      "id": "validation-20261222-173523",
-      "directory": "runs/validation-20261222-173523-cutoff-125s-incomplete",
+      "id": "validation-20261213-222303",
       "cutoff_mode": "timer",
+      "guidance": "sas",
       "requested_cutoff_or_upper_limit_s": 125,
-      "metadata": {
-        "path": "runs/validation-20261222-173523-cutoff-125s-incomplete/validation-20261222-173523-run.json",
-        "sha256": "0c27a9a01c2555c6f22664ef8fe40ccd821517742db2d77fdc12430b6aa36687",
-        "bytes": 785
-      },
-      "recorder_log": {
-        "path": "runs/validation-20261222-173523-cutoff-125s-incomplete/validation-20261222-173523-recorder.log",
-        "sha256": "507bacb18deb6c3381cf3ea9c18ccdcf9acf75ed67dbd4b506053348958cfe3e",
-        "bytes": 67
-      },
-      "data_coverage": "metadata_and_recorder_log",
-      "validation": "incomplete"
-    },
-    {
-      "id": "validation-20261222-173925",
-      "directory": "runs/validation-20261222-173925-cutoff-100s-incomplete",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 100,
-      "metadata": {
-        "path": "runs/validation-20261222-173925-cutoff-100s-incomplete/validation-20261222-173925-run.json",
-        "sha256": "6832f8eb4dcf875217ae9f12e3c758678f47944cbf95e4aa56b706ef20d77107",
-        "bytes": 785
-      },
-      "recorder_log": {
-        "path": "runs/validation-20261222-173925-cutoff-100s-incomplete/validation-20261222-173925-recorder.log",
-        "sha256": "507bacb18deb6c3381cf3ea9c18ccdcf9acf75ed67dbd4b506053348958cfe3e",
-        "bytes": 67
-      },
-      "data_coverage": "metadata_and_recorder_log",
-      "validation": "incomplete"
-    },
-    {
-      "id": "validation-20261222-174025",
-      "directory": "runs/validation-20261222-174025-cutoff-125s-incomplete",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 125,
-      "metadata": {
-        "path": "runs/validation-20261222-174025-cutoff-125s-incomplete/validation-20261222-174025-run.json",
-        "sha256": "bb8c087519eb98234bd27a9ab406dbbea9a755deb6dddcf5a714dee29863e054",
-        "bytes": 785
-      },
-      "recorder_log": {
-        "path": "runs/validation-20261222-174025-cutoff-125s-incomplete/validation-20261222-174025-recorder.log",
-        "sha256": "507bacb18deb6c3381cf3ea9c18ccdcf9acf75ed67dbd4b506053348958cfe3e",
-        "bytes": 67
-      },
-      "data_coverage": "metadata_and_recorder_log",
-      "validation": "incomplete"
-    },
-    {
-      "id": "validation-20261222-174200",
-      "directory": "runs/validation-20261222-174200-cutoff-100s-incomplete",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 100,
-      "metadata": {
-        "path": "runs/validation-20261222-174200-cutoff-100s-incomplete/validation-20261222-174200-run.json",
-        "sha256": "d32cca6ae60fd9b2a3d1b1fa80d52bf3107c5226f5acad3917baafd9aaf0a931",
-        "bytes": 785
-      },
-      "recorder_log": {
-        "path": "runs/validation-20261222-174200-cutoff-100s-incomplete/validation-20261222-174200-recorder.log",
-        "sha256": "507bacb18deb6c3381cf3ea9c18ccdcf9acf75ed67dbd4b506053348958cfe3e",
-        "bytes": 67
-      },
-      "data_coverage": "metadata_and_recorder_log",
-      "validation": "incomplete"
-    },
-    {
-      "id": "validation-20261222-174303",
-      "directory": "runs/validation-20261222-174303-cutoff-100s",
-      "cutoff_mode": "timer",
-      "requested_cutoff_or_upper_limit_s": 100,
-      "events": {
-        "path": "runs/validation-20261222-174303-cutoff-100s/validation-20261222-174303-events.csv",
-        "sha256": "b473e3af7e6387dfa6b773907ecb5122c5629851467e9abf3f6fbeb8f0d288b8",
-        "bytes": 1403
-      },
+      "actual_cutoff_event_s": 125.1,
+      "apogee_event_s": 315.42,
+      "apogee_event_altitude_m": 161094.36420298868,
+      "touchdown_s": 758.56,
+      "touchdown_state": "landed",
+      "model_role": "Held-out validation flight for the current fixed model, calibrated on a separate 100 s flight. The archived full_flight model instead used this 125 s flight for calibration with prescribed events and fitted drag.",
+      "snapshot_note": "No exact VAB snapshot archived for this run.",
       "telemetry": {
-        "path": "runs/validation-20261222-174303-cutoff-100s/validation-20261222-174303-telemetry.csv",
-        "sha256": "397c044fddf8ddae32103decf94874cb3cba6dcd2b4e6470743d9dde01da568e",
-        "bytes": 736672
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-telemetry.csv",
+        "sha256": "7627d4e7b5c9bc8b9e4984b94a7e60ce333bf9c9a7c90eb2aed334cc15832380",
+        "bytes": 1066530
+      },
+      "events": {
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-events.csv",
+        "sha256": "a5b28e700480b4ac497e9b0240e810b489c41255e25625aaba2fdf6f80cb1003",
+        "bytes": 1399
       },
       "metadata": {
-        "path": "runs/validation-20261222-174303-cutoff-100s/validation-20261222-174303-run.json",
-        "sha256": "565d098c33638ce258fab98deecb75919213f462956186c007335ce4c6936d18",
-        "bytes": 802
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-run.json",
+        "sha256": "3408cbaf49cbb29417d42e0a72e63abb6d8af45f8a8c799d56c53cb57c57f399",
+        "bytes": 607
       },
+      "directory": "runs/validation-20261213-222303-cutoff-125s",
       "summary": {
-        "path": "runs/validation-20261222-174303-cutoff-100s/validation-20261222-174303-summary.json",
-        "sha256": "a381a4aff5bc764e3cfbd7f9c2ec792e16e41b5faa8800bdb0fc26d5e91fdc67",
-        "bytes": 1061
-      },
-      "recorder_log": {
-        "path": "runs/validation-20261222-174303-cutoff-100s/validation-20261222-174303-recorder.log",
-        "sha256": "4932fe5cf622a15e301c33642be28e5dd17d362922ea62a98b094caf370fdca8",
-        "bytes": 252
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-summary.json",
+        "sha256": "4c2608c504603c0bd1929046d531a5bfef2ffbc1e0f4e132c21b9f90e8dba2f2",
+        "bytes": 1066
       },
       "diagnostic_plot": {
-        "path": "runs/validation-20261222-174303-cutoff-100s/validation-20261222-174303.png",
-        "sha256": "d673f122e98485569242843ee9d618583c6bc866201dbc86bb84ec9d44bcc6a1",
-        "bytes": 174894
-      },
-      "data_coverage": "telemetry_and_events",
-      "actual_cutoff_event_s": 100.14,
-      "apogee_event_s": 170.24,
-      "touchdown_s": 554.14,
-      "validation": "completed"
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303.png",
+        "sha256": "3ec54f2090f8ef381f92cc1442f623118525ed22debfd26c692fa639e078d75e",
+        "bytes": 179266
+      }
     }
   ],
-  "updated_date": "2026-12-22"
+  "updated_date": "2026-12-23"
 }
