@@ -14,6 +14,8 @@ class FixedModelTests(unittest.TestCase):
         cls.path=ROOT/'model/physics_constants.json'
         cls.raw=cls.path.read_bytes();cls.p=json.loads(cls.raw)
 
+    # Проверяем независимость решателя: запрещаем обычное открытие файлов, проверяем неизменность
+    # входного словаря и констант.
     def test_solver_reads_no_telemetry_or_other_file(self):
         original=copy.deepcopy(self.p)
         with patch('builtins.open',side_effect=AssertionError('Solver must not read files')):
@@ -23,6 +25,8 @@ class FixedModelTests(unittest.TestCase):
         self.assertIn('main_parachute_command',[x['event'] for x in events])
         self.assertEqual(self.path.read_bytes(),self.raw)
 
+    # Подставляем ложные времена событий. Апогей и контакт должны находиться самим расчётом, а не
+    # этими значениями.
     def test_recorded_events_cannot_drive_model(self):
         p=copy.deepcopy(self.p);p['events_s']={'apogee':1,'retrofire':2,'touchdown':3}
         rows,events,_=simulate_fixed(p,125,.1)
@@ -30,6 +34,8 @@ class FixedModelTests(unittest.TestCase):
         self.assertGreater(apex,200)
         self.assertGreater(rows[-1][0],500)
 
+    # Проверка чувствительности к шагу 0,1/0,05 с, сброса массы до фиксированной капсулы и диапазона
+    # долей раскрытия 0…1.
     def test_refined_step_and_capsule_reset(self):
         coarse,events,_=simulate_fixed(self.p,125,.1)
         fine,_,_=simulate_fixed(self.p,125,.05)
@@ -40,9 +46,11 @@ class FixedModelTests(unittest.TestCase):
         self.assertAlmostEqual(row[4],self.p['masses']['capsule_at_separation_kg'],places=4)
         self.assertTrue(all(0<=v<=1 for row in coarse for v in row[7:]))
 
+    # Изменяем копию измеренных высот и скоростей; собственный model.csv должен остаться побайтово
+    # одинаковым, а метрики ошибок — измениться. Исходный CSV не трогаем.
     def test_changed_measurements_leave_model_csv_identical(self):
         import compare_flight
-        source=ROOT/'runs/validation-20261213-222303-telemetry.csv'
+        source=compare_flight.select_run('validation-20261213-222303',False)
         with source.open() as f:
             reader=csv.DictReader(f);columns=reader.fieldnames;raw=list(reader)
         with tempfile.TemporaryDirectory(prefix='fixed-flight-check-') as name:

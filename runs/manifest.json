@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "prepared_date": "2026-12-07",
   "description": "Existing selected KSP runs. Raw inputs preserved. Event times start at launch command; telemetry times start at recorder connection.",
   "historical_flight": "Freedom 7 / Mercury-Redstone 3",
@@ -15,31 +15,37 @@
       "apogee_event_s": 167.04,
       "max_recorded_altitude_m": 41199.702309201355,
       "telemetry": {
-        "path": "runs/validation-20261210-163716-telemetry.csv",
+        "path": "runs/validation-20261210-163716-cutoff-100s/validation-20261210-163716-telemetry.csv",
         "sha256": "cea67ab5a2cf6f95603f55e8f92b8ce4107f47c6d826e2442deeae72cad9ef5e",
         "bytes": 616999
       },
       "events": {
-        "path": "runs/validation-20261210-163716-events.csv",
+        "path": "runs/validation-20261210-163716-cutoff-100s/validation-20261210-163716-events.csv",
         "sha256": "0809245f1352660af9b2cb278ac946592cbafb218dbe259765ba79d18ace4092",
         "bytes": 1396
       },
       "metadata": {
-        "path": "runs/validation-20261210-163716-run.json",
+        "path": "runs/validation-20261210-163716-cutoff-100s/validation-20261210-163716-run.json",
         "sha256": "654be7f61d3570b50324ed2d63fcd5f636b5f822d0b45ea38b9c3e33e31b5934",
         "bytes": 1165
       },
       "summary": {
-        "path": "runs/validation-20261210-163716-summary.json",
+        "path": "runs/validation-20261210-163716-cutoff-100s/validation-20261210-163716-summary.json",
         "sha256": "78f10a0efd5cd0ade7c781d69acbca5f74da383846e1cd9fa60384048b0bdbf2",
         "bytes": 1061
       },
       "vab_snapshot": {
-        "path": "runs/validation-20261210-163716-vab.craft",
+        "path": "runs/validation-20261210-163716-cutoff-100s/validation-20261210-163716-vab.craft",
         "sha256": "f830a5331eb3c5565c8592e5738797ec920002ef67bc5830b22f8b9aa542f3ac",
         "bytes": 76648
       },
-      "validation": "completed in KSP; landed; crew_count=1"
+      "validation": "completed in KSP; landed; crew_count=1",
+      "directory": "runs/validation-20261210-163716-cutoff-100s",
+      "diagnostic_plot": {
+        "path": "runs/validation-20261210-163716-cutoff-100s/validation-20261210-163716.png",
+        "sha256": "c615e74c2eb954f3cd8294205577c1ff7f73231fb00a475eaabbc73446473215",
+        "bytes": 183495
+      }
     },
     {
       "id": "validation-20261213-222303",
@@ -54,19 +60,30 @@
       "model_role": "Held-out validation flight for the current fixed model, calibrated on a separate 100 s flight. The archived full_flight model instead used this 125 s flight for calibration with prescribed events and fitted drag.",
       "snapshot_note": "No exact VAB snapshot archived for this run.",
       "telemetry": {
-        "path": "runs/validation-20261213-222303-telemetry.csv",
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-telemetry.csv",
         "sha256": "7627d4e7b5c9bc8b9e4984b94a7e60ce333bf9c9a7c90eb2aed334cc15832380",
         "bytes": 1066530
       },
       "events": {
-        "path": "runs/validation-20261213-222303-events.csv",
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-events.csv",
         "sha256": "a5b28e700480b4ac497e9b0240e810b489c41255e25625aaba2fdf6f80cb1003",
         "bytes": 1399
       },
       "metadata": {
-        "path": "runs/validation-20261213-222303-run.json",
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-run.json",
         "sha256": "3408cbaf49cbb29417d42e0a72e63abb6d8af45f8a8c799d56c53cb57c57f399",
         "bytes": 607
+      },
+      "directory": "runs/validation-20261213-222303-cutoff-125s",
+      "summary": {
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303-summary.json",
+        "sha256": "4c2608c504603c0bd1929046d531a5bfef2ffbc1e0f4e132c21b9f90e8dba2f2",
+        "bytes": 1066
+      },
+      "diagnostic_plot": {
+        "path": "runs/validation-20261213-222303-cutoff-125s/validation-20261213-222303.png",
+        "sha256": "3ec54f2090f8ef381f92cc1442f623118525ed22debfd26c692fa639e078d75e",
+        "bytes": 179266
       }
     },
     {
@@ -83,16 +100,125 @@
       "data_coverage": "events_only",
       "telemetry_status": "not_found_in_project",
       "events": {
-        "path": "runs/mr3-events-20261210-180347.csv",
+        "path": "runs/flight-20261210-180347-cutoff-142s/mr3-events-20261210-180347.csv",
         "sha256": "5a47b5e56320d3c881358deb95c25a88f296b57f5ed3efb9c8e132dbaf6a41bd",
         "bytes": 1416
       },
       "summary": {
-        "path": "runs/flight-20261210-180347-summary.json",
+        "path": "runs/flight-20261210-180347-cutoff-142s/flight-20261210-180347-summary.json",
         "sha256": "dc7e5344813b3ce4615f1c0079fe74ad4f489eb75de7ce36d3bb1afbc8cb361a",
         "bytes": 1229
+      },
+      "directory": "runs/flight-20261210-180347-cutoff-142s"
+    },
+    {
+      "id": "validation-20261222-130805",
+      "directory": "runs/validation-20261222-130805-cutoff-125s",
+      "cutoff_mode": "timer",
+      "requested_cutoff_or_upper_limit_s": 125,
+      "events": {
+        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-events.csv",
+        "sha256": "0b88fe1314ea78dea9f74ad2cb5b9a90e1182fe21be8ba89b310397aa54c2ba4",
+        "bytes": 1406
+      },
+      "data_coverage": "telemetry_and_events",
+      "actual_cutoff_event_s": 125.0,
+      "apogee_event_s": 314.68,
+      "touchdown_s": 749.44,
+      "validation": "completed",
+      "telemetry": {
+        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-telemetry.csv",
+        "sha256": "0303189a2a8fb7ffd832973707ff7aed5cd5f1837892fa0f5871235d430d39b5",
+        "bytes": 1059960
+      },
+      "metadata": {
+        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-run.json",
+        "sha256": "40baff6a6e58b8af544c1c4f30d95516594a93bbf3c5bf4a7a27eadb9ed2af43",
+        "bytes": 619
+      },
+      "summary": {
+        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-summary.json",
+        "sha256": "b24ee96136687e5d5a367ec4ac7c82ed7292b2f7b556fbc03ee6a74d9713ebdc",
+        "bytes": 1062
+      },
+      "recorder_log": {
+        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805-recorder.log",
+        "sha256": "b96eb832ec14b4da23e34edbcc03dde0339f369e6a3df475ddd5cdade3512478",
+        "bytes": 202
+      },
+      "diagnostic_plot": {
+        "path": "runs/validation-20261222-130805-cutoff-125s/validation-20261222-130805.png",
+        "sha256": "6834cdce113d5189d610204d886103b6afec1efe7dbf45debc7eec45bfe9f698",
+        "bytes": 181157
       }
+    },
+    {
+      "id": "validation-20261222-133547",
+      "directory": "runs/validation-20261222-133547-cutoff-125s",
+      "cutoff_mode": "timer",
+      "requested_cutoff_or_upper_limit_s": 125,
+      "events": {
+        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-events.csv",
+        "sha256": "bf62becb60e0cd54729e2f7ee1f4541502d74e8200f2376c9d77625a332be67d",
+        "bytes": 1407
+      },
+      "data_coverage": "telemetry_and_events",
+      "actual_cutoff_event_s": 125.08,
+      "apogee_event_s": 315.38,
+      "touchdown_s": 751.68,
+      "validation": "completed",
+      "telemetry": {
+        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-telemetry.csv",
+        "sha256": "c86fba0edf97c9d3769877433342cc3204eeea5640d56f79e483b6cad0ecd491",
+        "bytes": 1058731
+      },
+      "metadata": {
+        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-run.json",
+        "sha256": "3630b0f17f98752e892eaeee4c4b5760b743bb37d168d34ff3d2bb9d1d54e8fe",
+        "bytes": 619
+      },
+      "summary": {
+        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-summary.json",
+        "sha256": "9d5ea00ecfa57342039b4ad9ae2ae973926dde5e4d8e4a82fe8926c67eac3bef",
+        "bytes": 1063
+      },
+      "recorder_log": {
+        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547-recorder.log",
+        "sha256": "7e136a534cb2c9a257d6991449848bd90f870998799b2e94ca6e2b50713aff38",
+        "bytes": 202
+      },
+      "diagnostic_plot": {
+        "path": "runs/validation-20261222-133547-cutoff-125s/validation-20261222-133547.png",
+        "sha256": "2caaa515f1542db5ca588e1773bc1d42cfaf5ffb0aa6a4c5d51cf27dfab28120",
+        "bytes": 180016
+      }
+    },
+    {
+      "id": "flight-20261222-130533",
+      "directory": "runs/flight-20261222-130533-cutoff-125s-incomplete",
+      "cutoff_mode": "timer",
+      "requested_cutoff_or_upper_limit_s": 125,
+      "events": {
+        "path": "runs/flight-20261222-130533-cutoff-125s-incomplete/mr3-events-20261222-130533.csv",
+        "sha256": "e715337de16782be5a1a3193077f3a8a5abdead034bebc4426be3faf13cfbddd",
+        "bytes": 415
+      },
+      "data_coverage": "events_only",
+      "validation": "aborted"
+    },
+    {
+      "id": "flight-20261222-133358",
+      "directory": "runs/flight-20261222-133358-cutoff-125s-incomplete",
+      "cutoff_mode": "timer",
+      "requested_cutoff_or_upper_limit_s": 125,
+      "events": {
+        "path": "runs/flight-20261222-133358-cutoff-125s-incomplete/mr3-events-20261222-133358.csv",
+        "sha256": "9386e684514a3936b91a1297e9be35062c4720a43df6cf90aac5574a09ebd540",
+        "bytes": 357
+      },
+      "data_coverage": "events_only",
+      "validation": "incomplete event log"
     }
   ],
-  "updated_date": "2026-12-14"
+  "updated_date": "2026-12-22"
 }

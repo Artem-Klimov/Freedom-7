@@ -4,16 +4,22 @@ import csv
 import json
 from pathlib import Path
 import statistics
+from run_storage import resolve_run_file
 
 
+# Диагностическая сводка завершённого опыта: апогей, времена событий, перегрузки, устойчивость
+# подъёма, расход LiquidFuel, скорость перед посадкой.
 def summarize(telemetry_path, events_path):
     with telemetry_path.open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
     with events_path.open(encoding="utf-8-sig", newline="") as file:
         events = list(csv.DictReader(file))
     by_name = {row["event"]: row for row in events}
+    # Отбрасываем запись без touchdown или с abort.
     if "touchdown" not in by_name or "abort" in by_name:
         raise ValueError("This is not a completed successful flight")
+    # Первый отсчёт ступени 7 — приближённый ноль телеметрии; фактические времена событий берём из
+    # отдельного журнала.
     first = next(i for i, row in enumerate(rows) if row["stage"] == "7")
     initial_fuel = float(rows[0]["liquid_fuel_units"])
     rows = rows[first:]
@@ -26,8 +32,12 @@ def summarize(telemetry_path, events_path):
     if any(b <= a for a, b in zip(times, times[1:])):
         raise ValueError("Telemetry contains a time reset or repeated timestamps")
     landing = float(by_name["touchdown"]["t_s"])
+    # Берём несколько отсчётов до контакта и медиану модуля вертикальной скорости, а не последнюю
+    # строку уже после посадки.
     before_landing = [abs(float(row["vertical_speed_m_s"])) for row, t in zip(rows, times)
                       if landing - 6 <= t <= landing - 1]
+    # Сохраняем сводку и качество дискретизации; максимум всей миссии может относиться к другому
+    # этапу, чем максимум подъёма.
     result = {
         "cutoff_s": float(by_name["booster_cutoff"]["t_s"]),
         "apogee_m": max(float(row["altitude_m"]) for row in rows),
@@ -51,11 +61,12 @@ def summarize(telemetry_path, events_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("prefix", type=Path, help="runs/validation-YYYYMMDD-HHMMSS")
+    parser.add_argument("prefix", type=Path, help="Run ID, folder, prefix or telemetry CSV")
     args = parser.parse_args()
-    prefix = args.prefix
+    telemetry = resolve_run_file(args.prefix)
+    prefix = telemetry.with_name(telemetry.name.removesuffix("-telemetry.csv"))
     result, rows, times, events = summarize(
-        Path(str(prefix) + "-telemetry.csv"), Path(str(prefix) + "-events.csv"))
+        telemetry, Path(str(prefix) + "-events.csv"))
     summary = Path(str(prefix) + "-summary.json")
     summary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     import matplotlib
@@ -78,7 +89,7 @@ def main():
             ax.axvline(float(events[event]["t_s"]), color=color, linestyle="--", alpha=0.6, label=caption)
     axes[0, 0].legend(fontsize=8)
     fig.suptitle(f"Freedom 7 · проверка в KSP · {prefix.name}")
-    out = Path(__file__).resolve().parents[1] / "figures" / (prefix.name + ".png")
+    out = prefix.parent / (prefix.name + ".png")
     fig.savefig(out, dpi=160)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     print(out.resolve())

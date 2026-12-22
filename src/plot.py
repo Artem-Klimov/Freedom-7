@@ -2,6 +2,7 @@
 import argparse
 import csv
 from pathlib import Path
+from run_storage import resolve_run_file
 
 import matplotlib
 import numpy as np
@@ -9,10 +10,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
+# Визуализирует только игровые измерения одного или нескольких CSV; офлайн-модель самостоятельно не
+# рассчитывает.
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv_files", type=Path, nargs="+")
-    parser.add_argument("--out", type=Path, default=Path("freedom7-plots.png"))
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
 
     series = [
@@ -22,9 +25,14 @@ def main():
         ("liquid_fuel_units", "Жидкое топливо на борту, ед. KSP", 1),
     ]
     fig, axes = plt.subplots(2, 2, figsize=(12, 7), layout="constrained")
-    for path in args.csv_files:
+    paths = [resolve_run_file(value) for value in args.csv_files]
+    if args.out is None:
+        args.out = paths[0].with_name(paths[0].stem.removesuffix("-telemetry") + "-overview.png") if len(paths) == 1 else Path(__file__).resolve().parents[1] / "figures" / "freedom7-plots.png"
+    for path in paths:
         with path.open(encoding="utf-8-sig", newline="") as file:
             rows = list(csv.DictReader(file))
+        # Ноль графика — первый отсчёт не pre_launch; это приближение, не точное время команды
+        # запуска.
         first = next((i for i, row in enumerate(rows) if row["situation"] != "pre_launch"), len(rows))
         rows = rows[first:]
         if len(rows) < 2:
@@ -36,6 +44,8 @@ def main():
         heights = np.array([float(row["altitude_m"]) for row in rows])
         vertical_speed = np.array([float(row["vertical_speed_m_s"]) for row in rows])
         speed_estimated = np.all(vertical_speed == 0) and np.ptp(heights) > 1
+        # Если все записанные вертикальные скорости равны нулю при меняющейся высоте, оцениваем
+        # dh/dt и отмечаем это в легенде.
         if speed_estimated:
             vertical_speed = np.gradient(heights, times)
         for ax, (key, label, scale) in zip(axes.flat, series):
@@ -49,6 +59,8 @@ def main():
             ax.set(ylabel=label, xlabel="Время от старта, с")
             ax.grid(alpha=0.25)
 
+        # Крупнейший скачок массы используется как эвристическая метка отделения, не как точный
+        # журнал события.
         masses = [float(row["mass_kg"]) for row in rows]
         candidate = max(range(1, len(rows)), key=lambda i: masses[i - 1] - masses[i])
         drop = masses[candidate - 1] - masses[candidate]

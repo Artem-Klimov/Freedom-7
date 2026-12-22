@@ -3,6 +3,8 @@ import csv,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'model'))
+sys.path.insert(0,str(ROOT/'src'))
+from run_storage import resolve_run_file
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -14,7 +16,7 @@ def main():
     out=ROOT/'model/archive/results';out.mkdir(exist_ok=True)
     p=json.loads((ROOT/'model/archive/full_flight_parameters.json').read_text(encoding='utf-8'))
     model=np.array(simulate(p,.05));half=np.array(simulate(p,.025));coarse=np.array(simulate(p,.1))
-    with (ROOT/'runs/validation-20261213-222303-telemetry.csv').open() as f:raw=list(csv.DictReader(f))
+    with resolve_run_file('validation-20261213-222303').open() as f:raw=list(csv.DictReader(f))
     t=np.array([float(r['t_s']) for r in raw])-p['clock']['recorder_minus_launch_s']
     good=t>=0;t=t[good]
     cols={key:np.array([float(r[key]) for r in raw])[good] for key in ['altitude_m','vertical_speed_m_s','surface_speed_m_s','mass_kg','thrust_n','g_force_g']}

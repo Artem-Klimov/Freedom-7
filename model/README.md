@@ -15,7 +15,7 @@
 
 ## Повторить расчёт
 
-Из корня: `.\scripts\compare_flight.cmd --run runs\validation-20261213-222303-telemetry.csv --cutoff 125`.
+Из корня: `.\scripts\compare_flight.cmd --run runs\validation-20261213-222303-cutoff-125s\validation-20261213-222303-telemetry.csv --cutoff 125`.
 
 Только модель, без измерений и игры: `.\scripts\run_python.cmd model\fixed_flight.py --cutoff 125 --out local\model-check`.
 

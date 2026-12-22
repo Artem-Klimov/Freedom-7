@@ -9,4 +9,4 @@
 | [plot.py](plot.py) | Простые графики одной или нескольких записей |
 | [analyze_validation.py](analyze_validation.py) | Диагностика завершённого опыта |
 
-Запускаем из корня через `scripts/run_python.cmd`, например: `.\scripts\run_python.cmd src\telemetry.py --help`. Данные сохраняются в общей папке `runs/`, расчёт — в `model/results/`. Код физики находится отдельно в `model/`.
+Запускаем из корня через `scripts/run_python.cmd`, например: `.\scripts\run_python.cmd src\telemetry.py --help`. Каждый запуск сохраняется во вложенной папке `runs/<ID>-cutoff-<секунды>s/`, расчёт — в `model/results/`. Код физики находится отдельно в `model/`.

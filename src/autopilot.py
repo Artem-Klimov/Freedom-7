@@ -1,5 +1,6 @@
 """KSP-only flight controller for the BDB Freedom 7 craft."""
 import argparse
+from run_storage import create_run_prefix, finalize_run_prefix
 import csv
 import math
 from datetime import datetime
@@ -7,6 +8,8 @@ from pathlib import Path
 import sys
 import time
 
+# Проверяем конкретную сборку Freedom 7. EXPECTED задаёт номера ступеней деталей BDB после
+# переключения; номера ступеней KSP уменьшаются.
 VESSEL = "Freedom 7 - Mercury-Redstone 3"
 EXPECTED = {
     "bluedog_redstone_a7_tailunit": 7,
@@ -26,32 +29,39 @@ HISTORICAL_CUTOFF_NOTE = (
 )
 
 
+# Приводим внутренние имена деталей к одинаковому виду для сверки с EXPECTED.
 def part_name(part):
     return part.name.replace(".", "_").lower()
 
 
+# Предстартовая проверка: аппарат, Кербин, pre_launch, ступень 8, экипаж, разблокировка ступеней,
+# число деталей и топливо.
 def validate(space):
-    vessel = space.active_vessel
-    if vessel.name != VESSEL or vessel.orbit.body.name != "Kerbin":
+    vessel = space.active_vessel # Аппарат, выбранный в KSP
+    if vessel.name != VESSEL or vessel.orbit.body.name != "Kerbin": # Проверка ракеты и планеты
         raise RuntimeError(f"Load {VESSEL} on the Kerbin launchpad.")
-    if vessel.situation.name != "pre_launch" or vessel.control.current_stage != 8:
+    if vessel.situation.name != "pre_launch" or vessel.control.current_stage != 8: # Проверка текущего этапа
         raise RuntimeError("Return to the launchpad with an unstaged craft (stage 8).")
-    if not vessel.crew or vessel.control.stage_lock:
+    if not vessel.crew or vessel.control.stage_lock: # Проверка блокировки и экипажа
         raise RuntimeError("Add a crew member and unlock staging.")
-    found = {}
+    found = {} # Перепись всех деталей ракеты
     for part in vessel.parts.all:
         name = part_name(part)
         if name in EXPECTED:
             found.setdefault(name, []).append(part.stage)
+    # Три тормозные ракеты должны стоять на одной ступени; остальные ожидаемые детали — по одной.
     for name, stage in EXPECTED.items():
         count = 3 if name.endswith("retrorocket") else 1
-        if found.get(name) != [stage] * count:
+        if found.get(name) != [stage] * count: # Сверяем детали с группами
             raise RuntimeError(f"Unexpected stage or part count: {name}: {found.get(name)}")
-    if vessel.resources.amount("LiquidFuel") < 1:
+    if vessel.resources.amount("LiquidFuel") < 1: # Проверка наличия топлива
         raise RuntimeError("The booster has no liquid fuel.")
     return vessel
 
 
+# Причины отсечки проверяются по приоритету: топливо, таймер, затем прогноз апогея (только в
+# альтернативном режиме). Fuel измеряется в единицах KSP, не в кг. >= нужно из-за дискретного
+# опроса.
 def cutoff_reason(args, elapsed, fuel, apogee):
     if fuel < 0.1:
         return "fuel_depleted"
@@ -84,6 +94,8 @@ def mission_time(seconds):
     return "T+" + f"{seconds:.1f}".replace(".", ",") + " с"
 
 
+# Для вывода переводим метры в км, Н в кН, газ 0…1 в проценты. P/Y/R — команды управления от −1 до
+# +1, а не измеренные углы.
 def format_status(data):
     """One console line; speeds use the body frame, angles the local horizon."""
     return (
@@ -100,6 +112,7 @@ def format_status(data):
     )
 
 
+# Пояснение следующего ожидаемого этапа для оператора; эти строки не управляют полётом.
 def describe_event(name, elapsed, detail, args):
     if name == "abort":
         return f"{mission_time(elapsed)}  Автопилот остановлен: {detail}"
@@ -147,6 +160,8 @@ def describe_event(name, elapsed, detail, args):
     return f"{mission_time(elapsed)}  {label}. Далее: {next_label} ({timing})."
 
 
+# Конечный автомат: этапы проходят последовательно, на каждом переходе повторно проверяются условия.
+# Низкоуровневое управление ориентацией выполняет KSP, а не наш собственный PID.
 class Mission:
     def __init__(self, space, vessel, writer, output, args):
         self.space = space
@@ -154,11 +169,16 @@ class Mission:
         self.writer = writer
         self.args = args
         self.output = output
+        # UT — игровое универсальное время; разность с zero даёт секунды от команды запуска, а не
+        # календарное или реальное время.
         self.zero = space.ut
         self.expected_stage = 8
         self.next_status_wall = 0
         self.bind(vessel)
 
+    # Создаём интерфейсы kRPC к текущему аппарату. body_frame вращается с Кербином (поверхностные
+    # скорости), local_frame связан с местным горизонтом (углы). При неизменном аппарате сохраняем
+    # контроллер.
     def bind(self, vessel):
         # Staging need not change vessels. Keep the engaged controller and its target.
         if vessel == self.vessel and hasattr(self, "pilot"):
@@ -170,6 +190,8 @@ class Mission:
         self.attitude = vessel.flight(self.local_frame)
         self.pilot = vessel.auto_pilot
 
+    # Отдельный CSV событий фиксирует момент команды, высоту, скорости и ступень до действия. Это не
+    # непрерывная телеметрия. Для abort не читаем потенциально недоступные параметры аппарата.
     def event(self, name, detail=""):
         elapsed = self.space.ut - self.zero
         if name == "abort":
@@ -181,6 +203,9 @@ class Mission:
         self.output.flush()
         print(describe_event(name, elapsed, detail, self.args), flush=True)
 
+    # Проверяем, что предыдущая ступень именно number + 1 и совпадает с ожидаемой; записываем
+    # команду до переключения. Новый номер подтверждает переключение, но не физическое окончание
+    # отделения или раскрытия.
     def stage(self, number, name, detail=""):
         vessel = self.space.active_vessel
         current = vessel.control.current_stage
@@ -193,6 +218,9 @@ class Mission:
         if self.vessel.control.current_stage != number:
             raise RuntimeError(f"KSP did not switch to stage {number}.")
 
+    # ready(now) — условие перехода, update(now) — необязательная коррекция ориентации. Проверяем
+    # состояние повторно, а не ждём единственным sleep. Тайм-аут использует реальные монотонные
+    # часы, даже если игра на паузе.
     def wait(self, name, ready, wall_timeout, update=None):
         deadline = time.monotonic() + wall_timeout
         while time.monotonic() < deadline:
@@ -206,9 +234,13 @@ class Mission:
             if update:
                 update(now)
             self.print_status(now)
+            # Пауза 0,15 реальной секунды плюс RPC: не жёсткое реальное время. При ускорении игры
+            # интервалы в игровых секундах растут; фактическая отсечка может быть позже заданной.
             time.sleep(0.15)
         raise RuntimeError(f"Timed out waiting for {name}. Take manual control in KSP.")
 
+    # Вывод ограничен по реальному времени, отдельно от частоты телеметрии. Угол и угловая скорость
+    # — измерения, команды P/Y/R — управляющие воздействия.
     def print_status(self, now):
         wall_now = time.monotonic()
         if wall_now < self.next_status_wall:
@@ -239,14 +271,20 @@ class Mission:
             "yaw_input": control.yaw, "roll_input": control.roll,
         }), flush=True)
 
+    # Задаём цель встроенному AutoPilot kRPC, а не вычисляем отклонения рулей сами.
     def point(self, pitch, heading):
         self.pilot.target_pitch_and_heading(pitch, heading)
 
+    # Не используем SAS одновременно со встроенным AutoPilot: отключаем SAS, задаём местную систему
+    # координат и включаем контроллер.
     def engage(self):
         self.vessel.control.sas = False
         self.pilot.reference_frame = self.local_frame
         self.pilot.engage()
 
+    # Преобразуем вектор скорости из вращающейся системы Кербина в местные оси, нормируем до
+    # единичной длины и меняем знак. Цель противоположна скорости; ориентация экрана зависит от
+    # управляющей оси конкретной капсулы.
     def heatshield_forward(self, _now):
         velocity = self.flight.velocity
         if self.flight.speed > 10:
@@ -255,6 +293,9 @@ class Mission:
             if magnitude > 1:
                 self.pilot.target_direction = tuple(-x / magnitude for x in local)
 
+    # Три условия одновременно: аппарат снижается, находится выше поверхности и не выше заданной
+    # высоты AGL, а полная скорость не превышает порога. ASL в CSV — другая высота; команда не
+    # означает полного раскрытия.
     def chute_ready(self, altitude, speed):
         flight = self.flight
         return (
@@ -262,6 +303,8 @@ class Mission:
             and flight.speed <= speed
         )
 
+    # До зажигания сбрасываем старые команды, отключаем kRPC AutoPilot и RCS, включаем штатный SAS
+    # удержания ориентации.
     def prepare_ascent(self, args):
         """Set guidance before ignition, without carrying over old control inputs."""
         if args.ascent_guidance != "sas":
@@ -277,11 +320,15 @@ class Mission:
         control.sas = True
         control.sas_mode = self.space.SASMode.stability_assist
 
+    # Весь сценарий полёта: проверенные переходы от зажигания до landed/splashed. Все задержки
+    # физических событий отсчитываются по игровому UT.
     def fly(self, args):
         self.prepare_ascent(args)
         control = self.vessel.control
         control.throttle = 1
         self.zero = self.space.ut
+        # Ступень 7 — команда запуска двигателя. Отрыв фиксируется отдельно, когда вертикальная
+        # скорость превысит 3 м/с.
         self.stage(7, "liftoff_command",
                    f"ascent_guidance={args.ascent_guidance}; cutoff_s={args.cutoff:g}; "
                    f"timed_cutoff={args.timed_cutoff}; pitch={args.pitch}")
@@ -290,6 +337,8 @@ class Mission:
 
         turn_started = None
 
+        # Дополнительная программа наклона активна только при --pitch: после 25 км ASL плавно меняем
+        # угол за 35 игровых секунд. В основном полёте pitch=None, поэтому наклон не выполнялся.
         def ascent(now):
             nonlocal turn_started
             if self.flight.vertical_speed < -5:
@@ -311,6 +360,8 @@ class Mission:
 
         reason = None
 
+        # Читаем топливо и, при соответствующем режиме, прогноз апогея KSP (vessel.orbit), не
+        # предсказание нашей офлайн-модели.
         def cutoff(now):
             nonlocal reason
             elapsed = now - self.zero
@@ -319,10 +370,14 @@ class Mission:
             reason = cutoff_reason(args, elapsed, fuel, apogee)
             return reason is not None
 
+        # Выключаем газ при первом выполненном условии; заданные 125 с дали фактические 125,10 с
+        # из-за дискретного опроса. Газ 0 не гасит уже горящую твёрдотопливную ракету.
         self.wait("booster cutoff", cutoff, 300, ascent)
         self.vessel.control.throttle = 0
         cutoff_ut = self.space.ut
         self.event("booster_cutoff", f"{reason}; requested_time_s={args.cutoff:g}")
+        # Ступень 6 — сброс башни спасения сразу после отсечки; ступень 5 — отделение капсулы через
+        # 10,5 игровых секунд. После отделения включаем RCS и встроенный AutoPilot.
         self.stage(6, "escape_tower_jettison")
         self.wait("capsule separation", lambda now: now >= cutoff_ut + 10.5, 60)
         self.pilot.disengage()
@@ -331,28 +386,41 @@ class Mission:
         self.engage()
         self.heatshield_forward(self.space.ut)
 
+        # Апогей обнаруживаем по переходу вертикальной скорости через ноль. Полная скорость может
+        # быть ненулевой из-за горизонтальной составляющей.
         apogee_ut = self.wait("apogee", lambda _: self.flight.vertical_speed <= 0,
                               600, self.heatshield_forward)
         self.event("apogee")
+        # Команда тормозных двигателей через 3 с после обнаружения апогея; тормозной блок сбрасываем
+        # через 60 с после этой команды.
         self.wait("retrofire", lambda now: now >= apogee_ut + 3, 45, self.heatshield_forward)
         self.stage(4, "retrofire")
         retro_ut = self.space.ut
         self.wait("retropack jettison", lambda now: now >= retro_ut + 60, 160, self.heatshield_forward)
         self.stage(3, "retropack_jettison")
 
+        # Стабилизирующий купол: снижение, AGL ≤ 6400 м и скорость ≤ 230 м/с. Ориентацию до команды
+        # поддерживаем экраном вперёд.
         self.wait("drogue window", lambda _: self.chute_ready(6400, 230),
                   900, self.heatshield_forward)
         self.pilot.disengage()
         self.vessel.control.rcs = False
         self.stage(2, "drogue_command")
+        # Основной купол: AGL ≤ 3050 м и скорость ≤ 95 м/с. Если скорость слишком велика, ждём даже
+        # после прохождения порога высоты.
         self.wait("main parachute window", lambda _: self.chute_ready(3050, 95), 850)
         self.stage(1, "main_parachute_command")
+        # Посадочная подушка: снижение, AGL ≤ 1000 м, скорость ≤ 25 м/с.
         self.wait("landing bag", lambda _: self.chute_ready(1000, 25), 900)
         self.stage(0, "landing_bag_command")
 
+        # Окончание миссии по состоянию landed или splashed, не по нулевой скорости отдельного
+        # отсчёта.
         self.wait("touchdown", lambda _: self.vessel.situation.name in TOUCHDOWN, 900)
         self.event("touchdown", self.vessel.situation.name)
 
+    # При отказе стараемся выключить газ, освободить управление, обнулить команды вращения и
+    # включить SAS. Потеря связи может помешать доставке команд; это не автоматический запуск LES.
     def release(self):
         try:
             self.vessel.control.throttle = 0
@@ -366,6 +434,8 @@ class Mission:
             print(f"Take manual control in KSP: {error}", file=sys.stderr)
 
 
+# Интерактивный ввод до подключения к игре; явный --cutoff не требует вопроса. Проверяем диапазон
+# 30–160 с и принимаем десятичную запятую.
 def choose_cutoff(args):
     """Ask before connecting to KSP; explicit CLI times need no input."""
     if not args.prompt_cutoff:
@@ -390,6 +460,8 @@ def choose_cutoff(args):
         print("Введите число от 30 до 160, например 115 или 115,5.", flush=True)
 
 
+# Без --launch доступна только проверка, запуск требует явного разрешения. По умолчанию отсечка по
+# таймеру или топливу, а --apogee-cutoff добавляет прогноз апогея.
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--launch", action="store_true",
@@ -428,6 +500,8 @@ def main():
     try:
         choose_cutoff(args)
         import krpc
+        # kRPC: клиент Python подключается к серверу мода KSP на этом же компьютере (127.0.0.1). RPC
+        # читает свойства или отправляет команды; физику игрового полёта рассчитывает KSP.
         conn = krpc.connect(name="Freedom 7 autopilot", address="127.0.0.1")
         try:
             vessel = validate(conn.space_center)
@@ -440,9 +514,11 @@ def main():
                 print(f"Режим запуска: по прогнозу апогея, не позднее {cutoff_time}.", flush=True)
             if not args.launch:
                 return 0
-            stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-            path = args.events or Path(__file__).resolve().parents[1] / "runs" / f"mr3-events-{stamp}.csv"
+            prefix = None if args.events else create_run_prefix("flight", args.cutoff, pending=True)
+            path = args.events or Path(str(prefix) + "-events.csv")
             path.parent.mkdir(parents=True, exist_ok=True)
+            # Режим x запрещает перезапись существующего журнала; UTF-8 для кириллицы, newline=''
+            # для CSV.
             with path.open("x", encoding="utf-8", newline="") as output:
                 writer = csv.writer(output)
                 writer.writerow(["t_s", "event", "altitude_m", "speed_m_s", "vertical_speed_m_s",
@@ -458,6 +534,9 @@ def main():
                         print(f"Не удалось записать причину остановки: {log_error}", file=sys.stderr)
                     mission.release()
                     raise
+            if prefix is not None:
+                prefix = finalize_run_prefix(prefix, path, successful=True)
+                print(f"Flight directory: {prefix.parent}", flush=True)
         finally:
             conn.close()
     except (Exception, KeyboardInterrupt) as error:

@@ -1,0 +1,4 @@
+t_s,event,altitude_m,speed_m_s,vertical_speed_m_s,predicted_apogee_m,stage_before,detail
+0.0,liftoff_command,79.07217116106767,0.002998270229639402,0.002998239385669566,79.07217167876661,8,ascent_guidance=sas; cutoff_s=125; timed_cutoff=True; pitch=None
+1.44,liftoff_detected,81.41735010966659,3.1172767802348895,3.1171760320456596,81.91532352531794,7,
+94.1,abort,,,,,7,Остановлено через Ctrl+C

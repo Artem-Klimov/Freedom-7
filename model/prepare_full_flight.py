@@ -7,16 +7,20 @@ import math
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'src'))
+from run_storage import resolve_run_file
 import numpy as np
 
 
+# Явный калибровочный инструмент, не независимая проверка. По умолчанию использует полёт 125 с для
+# архивной реконструкции; для актуальных констант вызывается отдельно с опорным опытом 100 с.
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference-run',default='validation-20261213-222303')
     parser.add_argument('--out',type=Path,default=ROOT/'model/archive/full_flight_parameters.json')
     args=parser.parse_args()
-    folder=ROOT/'model'; run=ROOT/'runs'/f'{args.reference_run}-telemetry.csv'
-    event_path=ROOT/'runs'/f'{args.reference_run}-events.csv'
+    folder=ROOT/'model'; run=resolve_run_file(args.reference_run)
+    event_path=run.with_name(run.name.replace('-telemetry.csv','-events.csv'))
     with run.open(encoding='utf-8-sig') as f:raw=list(csv.DictReader(f))
     with event_path.open(encoding='utf-8-sig') as f:events=list(csv.DictReader(f))
     keys=['t_s','altitude_m','mass_kg','vertical_speed_m_s','surface_speed_m_s','thrust_n','stage','g_force_g','pitch_deg']
@@ -24,6 +28,7 @@ def main():
     t=a['t_s'];h=a['altitude_m'];v=a['vertical_speed_m_s'];w=a['surface_speed_m_s'];m=a['mass_kg'];T=a['thrust_n'];st=a['stage']
     e={x['event']:float(x['t_s']) for x in events}
     # Match monotonic altitude at widely separated events; timestamps are not recorder-relative.
+    # Согласуем нули регистратора и событий по пересечениям высот и медиане оценок сдвига.
     offsets=[]
     for event in events:
         if event['event'] not in ['booster_cutoff','capsule_separation','retropack_jettison','drogue_command','main_parachute_command']:continue
@@ -37,6 +42,8 @@ def main():
     q=160000/(249*9.80665)
     retro_q=9900/(230*9.80665)
     solid_kg=3*1.69*7.5
+    # Оцениваем массу по трём последовательным стабильным отсчётам одинаковой ступени, чтобы скачки
+    # отделения не исказили оценку.
     def settled(stage):
         ix=np.where(st==stage)[0]
         for i in ix:
@@ -47,11 +54,14 @@ def main():
     before_chutes=float(m[np.where(st==3)[0][-1]])
     pack_drop=beforepack-afterpack
     rcs=max(0,(cap-solid_kg-pack_drop-before_chutes)/(e['drogue_command']-e['capsule_separation']))
+    # Сохраняем номинальный расход отдельно от оценки по изменению массы измеренного запуска.
     q_nominal=q
     q=(float(m[0])-float(m[np.where(st==7)[0][-1]]))/e['booster_cutoff']
     mass_tower=float(m[np.where(st==7)[0][-1]]-settled(6))
     mass_booster=settled(6)-cap
     # Pressure is inferred only on the powered ascent from known engine Isp law.
+    # Давление восстанавливается по тяге основного двигателя и известной зависимости Isp, только для
+    # активного подъёма.
     p_atm=(249-249*T/160000)/31
     pressure=[[0,1.0]]
     for altitude in range(500,45001,500):
@@ -59,11 +69,15 @@ def main():
         if mask.any():pressure.append([altitude,float(np.clip(np.median(p_atm[mask]),0,1))])
     pressure.append([70000,0.0])
     rho=1.225*np.exp(-h/5600);g=3.5316e12/(600000+h)**2
+    # Сглаживаем вертикальную скорость, затем оцениваем производную численно. Неизвестное
+    # эффективное сопротивление выводим из радиального уравнения движения.
     smooth=np.convolve(np.pad(v,(3,3),mode='edge'),np.ones(7)/7,mode='valid')
     acceleration=np.gradient(smooth,t)
     denominator=rho*w*np.where(abs(v)>1,v,1)
     radial_thrust=T*np.sin(np.radians(a['pitch_deg']))
     inferred=2*(radial_thrust-m*(acceleration+g))/denominator
+    # По диапазонам скоростей строим медианные оценки CdS, отбрасывая недопустимые значения. Они
+    # включают ошибки приближённой атмосферы.
     boost=[];statistics=[]
     for lo,hi in [(20,180),(180,280),(280,380),(380,600),(600,1400)]:
         mask=(st==7)&(T>100000)&(v>lo)&(v<hi)&(inferred>0)&(inferred<20)&(flight_t<e['booster_cutoff']-1)&(flight_t>2)
@@ -83,9 +97,12 @@ def main():
         mask=(st==stage)&(v<low)&(v>high)&(inferred>0)&(inferred<1000)
         return float(np.median(inferred[mask]))
     cap_low=capsule[0][1]
+    # Выделяем дополнительные эффективные площади стабилизирующего, начального и полностью
+    # раскрытого основного купола из опорной записи.
     drogue=max(0.1,median_k(2,-80,-220)-cap_low)
     main_semi=max(1,median_k(1,-15,-25)-cap_low)
     main_full=max(main_semi,median_k(0,-5,-7)-cap_low)
+    # Фиксируем SHA-256 исходных измерений для проверки происхождения параметров.
     source_info={path.relative_to(ROOT).as_posix():hashlib.sha256(path.read_bytes()).hexdigest() for path in [run,event_path]}
     p={
       'description':'Full KSP/BDB conditional flight model. Effective drag calibrated on reference flight, NOT independent validation.',
@@ -106,6 +123,8 @@ def main():
     # Do not call subsequent same-flight errors independent validation.
     from full_flight import rk4, observed
     target=float(next(x['vertical_speed_m_s'] for x in events if x['event']=='booster_cutoff'))
+    # Подбираемый множитель сопротивления влияет на рассчитанную скорость к измеренному моменту
+    # отсечки; это калибровка, а не прогноз.
     def cutoff_velocity(scale):
         p['aerodynamics']['booster_cds_scale']=scale
         radius=p['body']['radius_m']+p['initial']['altitude_asl_m']
@@ -116,6 +135,8 @@ def main():
         return observed(time,state,p)[2]
     left,right=.5,1.5
     if not cutoff_velocity(left)>target>cutoff_velocity(right):raise ValueError('Cutoff calibration target is not bracketed')
+    # Двоичный поиск множителя сопротивления по целевой скорости отсечки. Ошибки на той же записи не
+    # доказывают предсказательную точность.
     for _ in range(18):
         middle=(left+right)/2
         if cutoff_velocity(middle)>target:left=middle
