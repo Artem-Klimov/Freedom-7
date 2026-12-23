@@ -1,4 +1,4 @@
-"""Extract run-specific parameters and explicitly calibrate effective drag."""
+"""Извлечь параметры конкретного полёта и выполнить явную калибровку эффективного сопротивления."""
 import csv
 import argparse
 import hashlib
@@ -27,7 +27,7 @@ def main():
     a={k:np.array([float(x[k]) for x in raw]) for k in keys}
     t=a['t_s'];h=a['altitude_m'];v=a['vertical_speed_m_s'];w=a['surface_speed_m_s'];m=a['mass_kg'];T=a['thrust_n'];st=a['stage']
     e={x['event']:float(x['t_s']) for x in events}
-    # Match monotonic altitude at widely separated events; timestamps are not recorder-relative.
+    # Сопоставляем высоты на монотонных участках в моменты разнесённых по времени событий; времена событий не отсчитываются от начала записи телеметрии.
     # Согласуем нули регистратора и событий по пересечениям высот и медиане оценок сдвига.
     offsets=[]
     for event in events:
@@ -48,7 +48,7 @@ def main():
         ix=np.where(st==stage)[0]
         for i in ix:
             if i+2<len(m) and all(st[i:i+3]==stage) and np.ptp(m[i:i+3])<.001:return float(np.mean(m[i:i+3]))
-        raise ValueError(f'No settled mass for stage {stage}')
+        raise ValueError(f'Не найдена установившаяся масса для ступени {stage}')
     cap=settled(5);afterpack=settled(3);land=settled(1)
     beforepack=float(m[np.where(st==4)[0][-1]])
     before_chutes=float(m[np.where(st==3)[0][-1]])
@@ -59,7 +59,7 @@ def main():
     q=(float(m[0])-float(m[np.where(st==7)[0][-1]]))/e['booster_cutoff']
     mass_tower=float(m[np.where(st==7)[0][-1]]-settled(6))
     mass_booster=settled(6)-cap
-    # Pressure is inferred only on the powered ascent from known engine Isp law.
+    # Давление восстанавливается только на активном участке подъёма по известной зависимости удельного импульса двигателя от давления.
     # Давление восстанавливается по тяге основного двигателя и известной зависимости Isp, только для
     # активного подъёма.
     p_atm=(249-249*T/160000)/31
@@ -119,8 +119,8 @@ def main():
       'calibration_bins':statistics,
       'limitations':['Recorded event times are prescribed control inputs; not predicted by this run.','Full deployment uses 1000 m AGL and measured final terrain height. No terrain map or impact structural model.','No independent temperature, ablation, rotation dynamics, RCS directional thrust or canopy failure model.','Same-flight errors describe reconstruction quality; they do not prove predictive accuracy.']
     }
-    # One additional calibration target: vertical speed at the measured cutoff.
-    # Do not call subsequent same-flight errors independent validation.
+    # Дополнительная цель калибровки: вертикальная скорость в измеренный момент отсечки.
+    # Ошибки на том же полёте после калибровки не являются независимой проверкой.
     from full_flight import rk4, observed
     target=float(next(x['vertical_speed_m_s'] for x in events if x['event']=='booster_cutoff'))
     # Подбираемый множитель сопротивления влияет на рассчитанную скорость к измеренному моменту
@@ -134,7 +134,7 @@ def main():
             step=min(.1,e['booster_cutoff']-time);state=rk4(time,state,step,p);time+=step
         return observed(time,state,p)[2]
     left,right=.5,1.5
-    if not cutoff_velocity(left)>target>cutoff_velocity(right):raise ValueError('Cutoff calibration target is not bracketed')
+    if not cutoff_velocity(left)>target>cutoff_velocity(right):raise ValueError('Целевое значение калибровки отсечки не попадает в заданный интервал.')
     # Двоичный поиск множителя сопротивления по целевой скорости отсечки. Ошибки на той же записи не
     # доказывают предсказательную точность.
     for _ in range(18):
@@ -145,7 +145,7 @@ def main():
     p['aerodynamics']['cutoff_speed_calibration_target_m_s']=target
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(p,ensure_ascii=False,indent=2),encoding='utf-8')
-    print('offset',offset,'masses',p['masses'],'aero',p['aerodynamics'])
+    print('Сдвиг времени, с:', offset, '\nМассы:', p['masses'], '\nАэродинамика:', p['aerodynamics'])
 
 
 if __name__=='__main__':main()

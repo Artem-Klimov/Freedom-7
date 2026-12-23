@@ -1,4 +1,4 @@
-"""Record the active KSP flight over localhost. See README.md."""
+"""Записывать телеметрию активного полёта KSP через локальное подключение. См. README.md."""
 import argparse
 from run_storage import create_run_prefix
 import csv
@@ -44,6 +44,9 @@ def vessel_streams(conn, vessel):
 
 # Непрерывная запись отдельно от автопилота. Нуль регистратора — первая строка, не команда запуска;
 # при сравнении часы согласуются.
+END_LABELS = {"landed": "посадка на сушу", "splashed": "приводнение"}
+
+
 def record(conn, writer, output, frequency):
     space = conn.space_center
     vessel = space.active_vessel
@@ -52,7 +55,7 @@ def record(conn, writer, output, frequency):
     started = None
     previous_ut = None
     situation_before = None
-    print(f"Recording {vessel.name}. Launch when ready. Ctrl+C stops recording.", flush=True)
+    print(f"Запись телеметрии аппарата {vessel.name}. Можно запускать ракету. Ctrl+C останавливает запись.", flush=True)
     while True:
         active = space.active_vessel
         # При смене активного аппарата пересоздаём потоки и следуем за ним. Автопилот, напротив,
@@ -62,7 +65,7 @@ def record(conn, writer, output, frequency):
                 stream.remove()
             vessel = active
             streams = vessel_streams(conn, vessel)
-            print(f"Tracking {vessel.name}", flush=True)
+            print(f"Отслеживается аппарат: {vessel.name}", flush=True)
         now = ut()
         # Не пишем повторный отсчёт, если игровое UT не изменилось (например, на паузе).
         if now != previous_ut:
@@ -71,14 +74,13 @@ def record(conn, writer, output, frequency):
             if started is None:
                 started = now
             writer.writerow([round(now-started, 4), round(now, 4), stage, state, *values])
-            # Сбрасываем буфер Python после каждой строки. Это уменьшает потери при остановке, но
-            # без fsync не гарантирует сохранность при отключении питания.
+            # Сбрасываем буфер Python после каждой строки. Это уменьшает потери при остановке
             output.flush()
             # Завершаем запись при переходе в landed/splashed; для landed ждём более 15 игровых
             # секунд от начала записи. Это эвристика, а не проверка длительной неподвижности.
             if situation_before is not None and situation_before not in END and state in END:
                 if state == "splashed" or now-started > 15:
-                    print(f"Flight ended: {state}.", flush=True)
+                    print(f"Полёт завершён: {END_LABELS.get(state, state)}.", flush=True)
                     return
             situation_before = state
             previous_ut = now
@@ -90,33 +92,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hz", type=float, default=5)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--cutoff", type=float, help="Planned cutoff for standalone recording folder name (does not control flight)")
+    parser.add_argument("--cutoff", type=float, help="запланированное время отсечки для имени папки отдельной записи (не управляет полётом)")
     args = parser.parse_args()
     if not 0 < args.hz <= 20:
-        parser.error("--hz must be greater than 0 and no more than 20")
+        parser.error("Частота --hz должна быть больше 0 и не выше 20 Гц.")
     path = args.out
     try:
         import krpc
     except ImportError:
-        parser.exit(1, "Install the kRPC Python client: python -m pip install krpc==0.5.4\n")
+        parser.exit(1, "Установите клиент kRPC для Python: python -m pip install krpc==0.5.4\n")
     try:
         # Подключение клиента к локальному серверу kRPC; запись не включает двигатель.
         conn = krpc.connect(name="Freedom 7 telemetry", address="127.0.0.1")
     except OSError as error:
-        parser.exit(1, f"Cannot connect to kRPC. Start its server in KSP and retry. {error}\n")
+        parser.exit(1, f"Не удалось подключиться к kRPC. Запустите сервер в KSP и повторите попытку. {error}\n")
     try:
         path = path or Path(str(create_run_prefix("recording", args.cutoff)) + "-telemetry.csv")
         path.parent.mkdir(parents=True, exist_ok=True)
         # Режим x не перезаписывает существующий файл; newline='' корректен для CSV.
         with path.open("x", encoding="utf-8", newline="") as output:
-            print(f"CSV: {path.resolve()}", flush=True)
+            print(f"Файл телеметрии CSV: {path.resolve()}", flush=True)
             writer = csv.writer(output)
             writer.writerow(FIELDS)
             record(conn, writer, output, args.hz)
     except KeyboardInterrupt:
-        print("\nRecording stopped. The CSV is saved.")
+        print("\nЗапись остановлена. CSV-файл сохранён.")
     except FileExistsError:
-        parser.exit(1, f"Output already exists: {path}\n")
+        parser.exit(1, f"Файл уже существует: {path}\n")
     finally:
         conn.close()
 

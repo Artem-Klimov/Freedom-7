@@ -1,4 +1,4 @@
-"""Per-flight folders and backward-compatible input lookup."""
+"""Отдельные папки полётов и поиск входных файлов с поддержкой старых путей."""
 import csv
 from datetime import datetime
 from pathlib import Path
@@ -8,7 +8,7 @@ RUNS = ROOT / "runs"
 
 
 def create_run_prefix(kind, cutoff, *, runs_dir=RUNS, stamp=None, pending=False):
-    """Reserve a unique flight directory; return the prefix for its files."""
+    """Создать уникальную папку полёта и вернуть префикс имён её файлов."""
     stamp = stamp or datetime.now().strftime("%Y%m%d-%H%M%S")
     label = "unknown" if cutoff is None else f"{float(cutoff):g}s"
     stem = f"{kind}-{stamp}"
@@ -17,7 +17,7 @@ def create_run_prefix(kind, cutoff, *, runs_dir=RUNS, stamp=None, pending=False)
         name = stem if i == 0 else f"{stem}-{i:02d}"
         final_folder = runs_dir / f"{name}-cutoff-{label}"
         pending_folder = final_folder.with_name(final_folder.name + "-incomplete")
-        if final_folder.exists() or pending_folder.exists():
+        if final_folder.exists() or pending_folder.exists(): # Проверка на уникальность имени директории
             continue
         folder = pending_folder if pending else final_folder
         try:
@@ -25,11 +25,11 @@ def create_run_prefix(kind, cutoff, *, runs_dir=RUNS, stamp=None, pending=False)
         except FileExistsError:
             continue
         return folder / name
-    raise FileExistsError(f"Cannot reserve a unique run for {stem}")
+    raise FileExistsError(f"Не удалось создать уникальную директорию полёта для {stem}")
 
 
 def flight_completed(events_path):
-    """A touchdown without an abort is required, not just an exit code."""
+    """Для подтверждения завершения требуется посадка без аварийного прерывания"""
     try:
         with Path(events_path).open(encoding="utf-8-sig", newline="") as file:
             events = list(csv.DictReader(file))
@@ -40,20 +40,20 @@ def flight_completed(events_path):
 
 
 def finalize_run_prefix(prefix, events_path, *, successful):
-    """Remove the incomplete marker only after a confirmed successful flight."""
+    """Удалить отметку незавершённого полёта только после подтверждения успешного завершения."""
     prefix = Path(prefix)
     folder = prefix.parent
     if not successful or not flight_completed(events_path) or not folder.name.endswith("-incomplete"):
         return prefix
     finished = folder.with_name(folder.name.removesuffix("-incomplete"))
     if finished.exists():
-        raise FileExistsError(f"Refusing to overwrite flight directory: {finished}")
+        raise FileExistsError(f"Перезапись директории полёта запрещена: {finished}")
     folder.rename(finished)
     return finished / prefix.name
 
 
 def resolve_run_file(value, suffix="-telemetry.csv", *, runs_dir=RUNS):
-    """Accept a file, run folder, old prefix or old flat relative path."""
+    """Принимать путь к файлу, папку полёта, старый префикс или прежний относительный путь без вложенной папки."""
     path = Path(value)
     if path.is_file():
         return path.resolve()
@@ -62,11 +62,11 @@ def resolve_run_file(value, suffix="-telemetry.csv", *, runs_dir=RUNS):
             candidates = sorted(folder.glob(f"*{suffix}"))
             if len(candidates) == 1:
                 return candidates[0].resolve()
-            raise ValueError(f"Expected exactly one {suffix} in {folder}, got {len(candidates)}")
+            raise ValueError(f"В директории {folder} ожидался ровно один файл с окончанием {suffix}, найдено: {len(candidates)}")
     name = path.name if path.name.endswith(suffix) else path.name + suffix
     candidates = sorted(runs_dir.rglob(name))
     if len(candidates) == 1:
         return candidates[0].resolve()
     if candidates:
-        raise ValueError(f"Ambiguous run: {value}; specify the full path")
-    raise FileNotFoundError(f"Cannot find run file: {value}")
+        raise ValueError(f"Найдено несколько полётов для {value}; укажите полный путь")
+    raise FileNotFoundError(f"Не найден файл полёта: {value}")

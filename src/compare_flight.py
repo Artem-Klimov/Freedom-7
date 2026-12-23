@@ -1,4 +1,4 @@
-"""One command: fixed physical model -> selected KSP flight -> comparison charts."""
+"""Одна команда: фиксированная физическая модель → выбранный полёт KSP → графики сравнения."""
 import argparse,csv,hashlib,json,math,sys
 from datetime import datetime
 from pathlib import Path
@@ -19,13 +19,13 @@ def load_csv(path):
     with Path(path).open(encoding='utf-8-sig',newline='') as f:
         reader=csv.DictReader(f)
         required={'t_s','altitude_m','vertical_speed_m_s','surface_speed_m_s','mass_kg','thrust_n','g_force_g'}
-        if not required<=set(reader.fieldnames or []):raise ValueError(f'{path}: missing columns {required-set(reader.fieldnames or [])}')
+        if not required<=set(reader.fieldnames or []):raise ValueError(f'{path}: отсутствуют столбцы {required-set(reader.fieldnames or [])}')
         rows=list(reader)
-    if not rows:raise ValueError('Empty telemetry file')
+    if not rows:raise ValueError('Файл телеметрии пуст.')
     for r in rows:
         for key in required:
-            if not math.isfinite(float(r[key])):raise ValueError(f'Non-finite {key}')
-    if any(float(b['t_s'])<=float(a['t_s']) for a,b in zip(rows,rows[1:])):raise ValueError('Telemetry time is not strictly increasing')
+            if not math.isfinite(float(r[key])):raise ValueError(f'Неконечное числовое значение в столбце {key}')
+    if any(float(b['t_s'])<=float(a['t_s']) for a,b in zip(rows,rows[1:])):raise ValueError('Время в телеметрии не возрастает строго.')
     return rows
 
 
@@ -34,7 +34,7 @@ def load_csv(path):
 def select_run(value,latest):
     if value:
         return resolve_run_file(value)
-    if not latest:raise ValueError('Specify --run CSV or --latest')
+    if not latest:raise ValueError('Укажите CSV через --run или используйте --latest.')
     candidates=[]
     for p in (ROOT/'runs').rglob('*-telemetry.csv'):
         try:
@@ -45,7 +45,7 @@ def select_run(value,latest):
             stamp=datetime.fromisoformat(data['started_at']).timestamp() if data.get('started_at') else p.stat().st_mtime
             candidates.append((stamp,p))
         except (ValueError,KeyError,json.JSONDecodeError):continue
-    if not candidates:raise ValueError('No completed flight found. Specify --run explicitly.')
+    if not candidates:raise ValueError('Завершённый полёт не найден. Укажите его через --run.')
     return max(candidates,key=lambda x:x[0])[1]
 
 
@@ -53,9 +53,9 @@ def select_run(value,latest):
 # событий. При неоднозначности можно задать --time-offset вручную.
 def align_clock(raw,events,explicit):
     if explicit is not None:return explicit,'explicit --time-offset'
-    if not events:raise ValueError('Without events specify --time-offset (recorder seconds minus launch seconds)')
+    if not events:raise ValueError('При отсутствии событий укажите --time-offset (время регистратора минус время от старта).')
     t=np.array([float(r['t_s']) for r in raw]);h=np.array([float(r['altitude_m']) for r in raw]);estimates=[]
-    # Alignment affects measurements only; no estimated value is passed into simulate_fixed.
+    # Согласование времени влияет только на измерения; рассчитанный сдвиг не передаётся в simulate_fixed.
     for event in events:
         if event['event'] not in ['booster_cutoff','capsule_separation','retropack_jettison','drogue_command','main_parachute_command']:continue
         target=float(event['altitude_m']);event_t=float(event['t_s'])
@@ -66,25 +66,25 @@ def align_clock(raw,events,explicit):
                 recorder=t[i]+(target-h[i])*(t[i+1]-t[i])/(h[i+1]-h[i])
                 offset=recorder-event_t
                 if 0<=offset<=max(3600,t[-1]-event_t):estimates.append(offset)
-    if not estimates:raise ValueError('Cannot align clocks. Specify --time-offset.')
-    # Several altitude crossings can occur. The actual shared offset is the tightest cluster.
+    if not estimates:raise ValueError('Не удалось согласовать шкалы времени. Укажите --time-offset.')
+    # Возможны несколько пересечений одной высоты. Искомый общий сдвиг определяется по самой плотной группе оценок.
     # Одна высота может встречаться на подъёме и спуске. Выбираем самую плотную группу сдвигов при
     # допуске 0,4 с, берём медиану; единственное совпадение недостаточно.
     clusters=[[x for x in estimates if abs(x-v)<.4] for v in estimates]
     best=max(clusters,key=len)
-    if len(best)<2:raise ValueError('Clock offset is ambiguous; use --time-offset.')
+    if len(best)<2:raise ValueError('Сдвиг времени неоднозначен; используйте --time-offset.')
     return float(np.median(best)),f'event altitude alignment, {len(best)} consistent estimates'
 
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--run',help='CSV path or run prefix')
-    parser.add_argument('--latest',action='store_true',help='latest completed recorded flight')
+    parser.add_argument('--run',help='путь к CSV или префикс полёта')
+    parser.add_argument('--latest',action='store_true',help='последний завершённый записанный полёт')
     parser.add_argument('--constants',type=Path,default=ROOT/'model/physics/physics_constants.json')
-    parser.add_argument('--cutoff',type=float,help='requested launch setting; else read prelaunch run metadata')
+    parser.add_argument('--cutoff',type=float,help='заданное время отсечки; иначе берётся из предстартовых метаданных полёта')
     parser.add_argument('--events',type=Path)
     parser.add_argument('--time-offset',type=float)
-    parser.add_argument('--ground-altitude',type=float,help='explicit known terrain ASL; default stays fixed from reference')
+    parser.add_argument('--ground-altitude',type=float,help='заданная известная высота поверхности над уровнем моря; по умолчанию фиксирована по опорному полёту')
     parser.add_argument('--dt',type=float,default=.05)
     parser.add_argument('--out',type=Path)
     args=parser.parse_args(argv)
@@ -95,10 +95,10 @@ def main(argv=None):
     meta_path=telemetry.with_name(telemetry.name.replace('-telemetry.csv','-run.json'))
     meta=json.loads(meta_path.read_text(encoding='utf-8-sig')) if meta_path!=telemetry and meta_path.exists() else {}
     cutoff=args.cutoff if args.cutoff is not None else meta.get('requested_cutoff_s')
-    if cutoff is None:parser.error('Specify --cutoff: no prelaunch timer setting in run metadata')
+    if cutoff is None:parser.error('Укажите --cutoff: в метаданных полёта нет предстартовой настройки таймера.')
     out=args.out or ROOT/'model/physics/results'/f'fixed-{prefix}'
     before=args.constants.read_bytes();constants=json.loads(before.decode('utf-8-sig'))
-    # Crucial separation: only fixed constants and declared controls enter this calculation.
+    # Важное разделение: в расчёт входят только фиксированные константы и заданные параметры управления.
     # Фиксированный расчёт получает только константы, отсечку, шаг и при необходимости заранее
     # известную высоту грунта. Текущие высоты, скорости и времена событий не используются для
     # настройки.
@@ -186,7 +186,7 @@ def main(argv=None):
     fig.tight_layout();fig.savefig(out/'errors.png',dpi=150);plt.close(fig)
     # Сравнение не должно изменять фиксированные коэффициенты; проверка целостности констант после
     # анализа.
-    assert args.constants.read_bytes()==before,'Comparison must not change constants'
+    assert args.constants.read_bytes()==before,'Сравнение не должно изменять константы.'
     print(f'Полёт: {prefix}; константы: {constants["version"]}; без автоматического подбора')
     print(f'Апогей: расчёт {apex[1]/1000:.3f} км / KSP {report["ksp"]["apogee_m"]/1000:.3f} км')
     print(f'Результаты: {out}')

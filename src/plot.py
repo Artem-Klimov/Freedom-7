@@ -1,4 +1,4 @@
-"""Plot one or more Freedom 7 telemetry CSV files."""
+"""Построить графики по одному или нескольким CSV-файлам телеметрии Freedom 7."""
 import argparse
 import csv
 from pathlib import Path
@@ -36,11 +36,11 @@ def main():
         first = next((i for i, row in enumerate(rows) if row["situation"] != "pre_launch"), len(rows))
         rows = rows[first:]
         if len(rows) < 2:
-            parser.error(f"Not enough flight samples in {path}")
+            parser.error(f"Недостаточно отсчётов полёта в файле {path}")
         time_zero = float(rows[0]["t_s"])
         times = [float(row["t_s"]) - time_zero for row in rows]
         if np.any(np.diff(times) <= 0):
-            parser.error(f"Flight times must increase in {path}")
+            parser.error(f"Временные метки полёта в файле {path} должны возрастать.")
         heights = np.array([float(row["altitude_m"]) for row in rows])
         vertical_speed = np.array([float(row["vertical_speed_m_s"]) for row in rows])
         speed_estimated = np.all(vertical_speed == 0) and np.ptp(heights) > 1
@@ -73,7 +73,7 @@ def main():
     fig.suptitle("Freedom 7 · телеметрия KSP")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out, dpi=160)
-    print(args.out.resolve())
+    print(f"График сохранён: {args.out.resolve()}")
 
 
 if __name__ == "__main__":

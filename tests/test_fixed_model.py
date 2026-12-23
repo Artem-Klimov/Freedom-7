@@ -1,4 +1,4 @@
-"""Checks that the comparison cannot fit the prediction to the selected flight."""
+"""Проверки, что сравнение не подгоняет прогноз под выбранный полёт."""
 import copy,csv,hashlib,json,sys,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -18,7 +18,7 @@ class FixedModelTests(unittest.TestCase):
     # входного словаря и констант.
     def test_solver_reads_no_telemetry_or_other_file(self):
         original=copy.deepcopy(self.p)
-        with patch('builtins.open',side_effect=AssertionError('Solver must not read files')):
+        with patch('builtins.open',side_effect=AssertionError('Решатель не должен читать файлы.')):
             rows,events,_=simulate_fixed(self.p,125,.1)
         self.assertEqual(self.p,original)
         self.assertGreater(rows[-1][0],0)

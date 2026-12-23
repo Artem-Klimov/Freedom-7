@@ -1,4 +1,4 @@
-"""Explicit one-time preparation of versioned constants from the 100 s reference."""
+"""Однократная подготовка версионированного набора констант по опорному полёту с отсечкой 100 с."""
 import copy,json,math,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
@@ -21,7 +21,7 @@ def main():
     frozen['main_engine']['flow_kg_s']=p['main_engine']['nominal_flow_kg_s']
     frozen['main_engine']['flow_note']='Fixed nominal BDB flow, not estimated from the compared flight.'
     frozen['initial']['note']='Initial conditions and default flat ground from the separate 100 s reference. Override ground explicitly for a different known terrain; no compared-flight data is read.'
-    # Mass at booster separation is a fixed payload characteristic, not a jump fitted per run.
+    # Масса при отделении носителя — фиксированная характеристика полезной нагрузки, а не скачок, подбираемый отдельно для каждого полёта.
     for key in ['booster_drop_kg','final_kg']:frozen['masses'].pop(key,None)
     # Удаляем зависимости и цель старой калибровки, привязанные к измерениям отдельного полёта.
     frozen['aerodynamics'].pop('capsule_cds_by_altitude',None)
@@ -46,7 +46,7 @@ def main():
     # осознанная калибровка.
     path=ROOT/'model/physics/physics_constants.json'
     path.write_bytes((json.dumps(frozen,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
-    print('Written fixed reference constants:',path)
+    print('Фиксированные опорные константы сохранены:',path)
 
 
 if __name__=='__main__':main()

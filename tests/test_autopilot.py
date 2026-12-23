@@ -1,4 +1,4 @@
-"""Check prelaunch time selection without connecting to KSP."""
+"""Проверить выбор времени отсечки до запуска без подключения к KSP."""
 import contextlib
 import io
 import math
@@ -13,7 +13,7 @@ import autopilot
 import telemetry
 
 
-# Тесты ввода и приоритетов причин отсечки без запуска настоящей игры.
+# Тесты ввода и условия отсечки по таймеру без запуска настоящей игры.
 class CutoffSelectionTests(unittest.TestCase):
     def select(self, argv, answers):
         args = autopilot.parse_args(argv)
@@ -25,7 +25,6 @@ class CutoffSelectionTests(unittest.TestCase):
     def test_launch_without_cutoff_asks(self):
         args, prompt = self.select(["--launch"], ["115"])
         self.assertEqual(args.cutoff, 115)
-        self.assertTrue(args.timed_cutoff)
         prompt.assert_called_once()
 
     def test_decimal_comma(self):
@@ -59,11 +58,11 @@ class CutoffSelectionTests(unittest.TestCase):
         self.assertEqual(args.cutoff, 105)
         prompt.assert_not_called()
 
-    def test_apogee_mode_does_not_ask(self):
-        args, prompt = self.select(["--launch", "--apogee-cutoff"], [])
-        self.assertFalse(args.timed_cutoff)
-        self.assertEqual(args.cutoff, 142)
-        prompt.assert_not_called()
+    def test_removed_cutoff_modes_are_rejected(self):
+        for option in (["--apogee-cutoff"], ["--apogee-km", "187.5"], ["--timed-cutoff"]):
+            with self.subTest(option=option), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    autopilot.parse_args(option)
 
     def test_no_input_aborts_before_ksp_connection(self):
         with patch("sys.argv", ["autopilot.py", "--launch"]):
@@ -74,15 +73,15 @@ class CutoffSelectionTests(unittest.TestCase):
                             self.assertEqual(autopilot.main(), 1)
                     modules["krpc"].connect.assert_not_called()
 
-    def test_selected_timer_ignores_apogee_target(self):
+    def test_selected_timer(self):
         args, _ = self.select(["--launch"], ["115"])
-        self.assertIsNone(autopilot.cutoff_reason(args, 114.99, 10, 250000))
-        self.assertEqual(autopilot.cutoff_reason(args, 115, 10, 250000), "timer")
-        self.assertEqual(autopilot.cutoff_reason(args, 115.2, 10, 250000), "timer")
+        self.assertIsNone(autopilot.cutoff_reason(args, 114.99))
+        self.assertEqual(autopilot.cutoff_reason(args, 115), "timer")
+        self.assertEqual(autopilot.cutoff_reason(args, 115.2), "timer")
 
-    def test_early_fuel_exhaustion_remains_supported(self):
+    def test_no_cutoff_before_timer(self):
         args, _ = self.select(["--launch"], ["115"])
-        self.assertEqual(autopilot.cutoff_reason(args, 90, 0, 100000), "fuel_depleted")
+        self.assertIsNone(autopilot.cutoff_reason(args, 90))
 
 
 # Проверки имитаций управления: SAS до зажигания, сохранение контроллера и очистка команд при
@@ -96,10 +95,10 @@ class AscentGuidanceTests(unittest.TestCase):
         mission.bind(mission.vessel)
         self.assertIs(mission.pilot, pilot)
 
-    def prepare(self, mode):
+    def prepare(self, initial_sas=True):
         mission = autopilot.Mission.__new__(autopilot.Mission)
         control = SimpleNamespace(throttle=1, pitch=0.4, yaw=-0.3, roll=0.5,
-                                  sas=True, rcs=True)
+                                  sas=initial_sas, rcs=True)
         mission.vessel = SimpleNamespace(control=control)
         mission.local_frame = object()
         mission.space = SimpleNamespace(SASMode=SimpleNamespace(stability_assist="stability"))
@@ -108,11 +107,11 @@ class AscentGuidanceTests(unittest.TestCase):
         mission.pilot.engage.side_effect = lambda: snapshots.append(
             (control.throttle, control.sas, control.pitch, control.yaw, control.roll)
         )
-        mission.prepare_ascent(SimpleNamespace(ascent_guidance=mode))
+        mission.prepare_ascent()
         return mission, snapshots
 
     def test_sas_guidance_is_ready_before_ignition(self):
-        mission, snapshots = self.prepare("sas")
+        mission, snapshots = self.prepare()
         self.assertEqual(snapshots, [])
         control = mission.vessel.control
         self.assertEqual((control.throttle, control.pitch, control.yaw, control.roll), (0, 0, 0, 0))
@@ -120,25 +119,30 @@ class AscentGuidanceTests(unittest.TestCase):
         mission.pilot.disengage.assert_called_once()
         self.assertFalse(control.rcs)
 
-    def test_removed_vertical_mode_is_rejected(self):
-        with self.assertRaises(ValueError):
-            self.prepare("vertical")
-
-    def test_previous_sas_mode_still_available(self):
-        mission, snapshots = self.prepare("sas")
+    def test_sas_is_enabled_even_if_initially_off(self):
+        mission, snapshots = self.prepare(initial_sas=False)
         self.assertEqual(snapshots, [])
         self.assertTrue(mission.vessel.control.sas)
         self.assertEqual(mission.vessel.control.sas_mode, "stability")
         self.assertEqual(mission.vessel.control.throttle, 0)
 
-    def test_guidance_defaults_to_successful_sas_mode(self):
-        self.assertEqual(autopilot.parse_args([]).ascent_guidance, "sas")
-        with contextlib.redirect_stderr(io.StringIO()):
-            with self.assertRaises(SystemExit):
-                autopilot.parse_args(["--ascent-guidance", "vertical"])
+    def test_removed_ascent_options_are_rejected(self):
+        for option in (["--ascent-guidance", "vertical"], ["--ascent-guidance", "sas"],
+                       ["--pitch", "85"], ["--heading", "105"]):
+            with self.subTest(option=option), contextlib.redirect_stderr(io.StringIO()):
+                with self.assertRaises(SystemExit):
+                    autopilot.parse_args(option)
+
+    def test_capsule_autopilot_switches_from_sas(self):
+        mission, snapshots = self.prepare()
+        mission.engage_capsule_autopilot()
+        self.assertFalse(mission.vessel.control.sas)
+        self.assertIs(mission.pilot.reference_frame, mission.local_frame)
+        mission.pilot.engage.assert_called_once()
+        self.assertEqual(len(snapshots), 1)
 
     def test_release_clears_steering_commands(self):
-        mission, _ = self.prepare("sas")
+        mission, _ = self.prepare()
         control = mission.vessel.control
         control.pitch, control.yaw, control.roll = -1, 1, 0.6
         control.throttle = 1
@@ -210,10 +214,10 @@ class ConsoleTelemetryTests(unittest.TestCase):
                 mission.print_status(112)
         text = output.getvalue()
         for expected in ["T+12,0", "h=2.00", "+120.0", "125.0", "88.0°", "1.40 g",
-                         "100%", "140.0", "500.0/600.0", "AP=2.0°"]:
+                         "100%", "140.0", "500.0/600.0", "ошибка автопилота=2.0°"]:
             self.assertIn(expected, text)
         self.assertIn("+30.0°/с", text)
-        self.assertIn("P/Y/R=+0.10/-0.20/+0.30", text)
+        self.assertIn("тангаж/рыскание/крен=+0.10/-0.20/+0.30", text)
 
     def test_status_is_rate_limited(self):
         mission = self.make_mission()
@@ -239,13 +243,13 @@ class ConsoleTelemetryTests(unittest.TestCase):
 
     def test_disengaged_autopilot_does_not_break_console(self):
         mission = self.make_mission()
-        autopilot_error = unittest.mock.PropertyMock(side_effect=RuntimeError("not engaged"))
+        autopilot_error = unittest.mock.PropertyMock(side_effect=RuntimeError("Автопилот не включён"))
         mission.pilot = unittest.mock.Mock()
         type(mission.pilot).error = autopilot_error
         output = io.StringIO()
         with contextlib.redirect_stdout(output):
             mission.print_status(112)
-        self.assertIn("AP=—", output.getvalue())
+        self.assertIn("ошибка автопилота=—", output.getvalue())
 
     def test_abort_can_be_logged_without_vessel_telemetry(self):
         mission = self.make_mission()
@@ -265,8 +269,8 @@ class ConsoleTelemetryTests(unittest.TestCase):
         mission.space = SimpleNamespace(active_vessel=mission.vessel)
         mission.expected_stage = 8
         mission.event = unittest.mock.Mock()
-        mission.stage(7, "liftoff_command", "ascent_guidance=vertical; cutoff_s=100")
-        mission.event.assert_called_once_with("liftoff_command", "ascent_guidance=vertical; cutoff_s=100")
+        mission.stage(7, "liftoff_command", "ascent_guidance=sas; cutoff_s=100")
+        mission.event.assert_called_once_with("liftoff_command", "ascent_guidance=sas; cutoff_s=100")
         self.assertEqual(mission.expected_stage, 7)
 
     def test_invalid_console_interval_is_rejected(self):

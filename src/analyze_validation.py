@@ -1,10 +1,11 @@
-"""Summarize one completed validation flight and save a diagnostic figure."""
+"""Сформировать сводку одного завершённого проверочного полёта и сохранить диагностический график."""
 import argparse
 import csv
 import json
 from pathlib import Path
 import statistics
 from run_storage import resolve_run_file
+from autopilot import EVENT_LABELS
 
 
 # Диагностическая сводка завершённого опыта: апогей, времена событий, перегрузки, устойчивость
@@ -17,7 +18,7 @@ def summarize(telemetry_path, events_path):
     by_name = {row["event"]: row for row in events}
     # Отбрасываем запись без touchdown или с abort.
     if "touchdown" not in by_name or "abort" in by_name:
-        raise ValueError("This is not a completed successful flight")
+        raise ValueError("Полёт не был успешно завершён.")
     # Первый отсчёт ступени 7 — приближённый ноль телеметрии; фактические времена событий берём из
     # отдельного журнала.
     first = next(i for i, row in enumerate(rows) if row["stage"] == "7")
@@ -27,10 +28,10 @@ def summarize(telemetry_path, events_path):
     ascent = [row for row in rows if row["stage"] == "7"]
     coast = [row for row in rows if row["stage"] == "6"]
     final_booster_sample = coast[-1] if coast else ascent[-1]
-    # This is an estimate of telemetry zero; event timestamps remain authoritative.
+    # Это оценка начала отсчёта телеметрии; точные времена команд берём из журнала событий.
     times = [float(row["ut_s"]) - zero for row in rows]
     if any(b <= a for a, b in zip(times, times[1:])):
-        raise ValueError("Telemetry contains a time reset or repeated timestamps")
+        raise ValueError("В телеметрии сброшено время или повторяются временные метки.")
     landing = float(by_name["touchdown"]["t_s"])
     # Берём несколько отсчётов до контакта и медиану модуля вертикальной скорости, а не последнюю
     # строку уже после посадки.
@@ -61,7 +62,7 @@ def summarize(telemetry_path, events_path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("prefix", type=Path, help="Run ID, folder, prefix or telemetry CSV")
+    parser.add_argument("prefix", type=Path, help="идентификатор полёта, папка, префикс или CSV-файл телеметрии")
     args = parser.parse_args()
     telemetry = resolve_run_file(args.prefix)
     prefix = telemetry.with_name(telemetry.name.removesuffix("-telemetry.csv"))
@@ -91,8 +92,37 @@ def main():
     fig.suptitle(f"Freedom 7 · проверка в KSP · {prefix.name}")
     out = prefix.parent / (prefix.name + ".png")
     fig.savefig(out, dpi=160)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
-    print(out.resolve())
+    # Этапы полета
+    labels = {
+        "cutoff_s": "Отсечка двигателя, с",
+        "apogee_m": "Апогей, м",
+        "apogee_event_s": "Время апогея, с",
+        "touchdown_s": "Время посадки, с",
+        "touchdown_state": "Тип посадки",
+        "pitch_ascent_min_deg": "Минимальный наклон на подъёме, градусы",
+        "pitch_ascent_max_deg": "Максимальный наклон на подъёме, градусы",
+        "max_roll_command_ascent": "Максимальная команда крена на подъёме",
+        "max_g_ascent": "Максимальная перегрузка на подъёме, g",
+        "max_g_full_flight": "Максимальная перегрузка за полёт, g",
+        "landing_vertical_speed_median_m_s": "Медианная вертикальная скорость перед посадкой, м/с",
+        "liquid_fuel_used_before_separation_units": "Расход жидкого топлива до отделения, ед.",
+        "sample_count": "Количество отсчётов",
+        "max_sampling_gap_s": "Наибольший интервал между отсчётами, с",
+        "telemetry_zero": "Начало отсчёта времени",
+        "events": "Времена событий, с",
+    }
+    console_result = {labels.get(key, key): value for key, value in result.items()}
+    console_result["Тип посадки"] = {
+        "landed": "посадка на сушу", "splashed": "приводнение"
+    }.get(result["touchdown_state"], result["touchdown_state"])
+    console_result["Начало отсчёта времени"] = (
+        "Первый отсчёт ступени 7; может отличаться от команды запуска из-за задержки опроса."
+    )
+    console_result["Времена событий, с"] = {
+        EVENT_LABELS.get(name, name): value for name, value in result["events"].items()
+    }
+    print(json.dumps(console_result, ensure_ascii=False, indent=2))
+    print(f"График сохранён: {out.resolve()}")
 
 
 if __name__ == "__main__":

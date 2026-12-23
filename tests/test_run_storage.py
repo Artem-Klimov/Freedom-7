@@ -1,4 +1,4 @@
-"""Verify per-flight storage and compatibility with historical run references."""
+"""Проверить раздельное хранение полётов и совместимость со старыми ссылками на записи."""
 import sys
 import tempfile
 import unittest

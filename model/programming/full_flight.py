@@ -1,4 +1,4 @@
-"""Hybrid 2-D KSP/BDB flight in Cauchy normal form; offline RK4 solver."""
+"""Гибридная двумерная модель полёта KSP/BDB в нормальной форме Коши; автономный решатель Рунге–Кутты 4-го порядка."""
 import argparse
 import csv
 import json
@@ -68,7 +68,7 @@ def forces(t, y, p):
     if e['retrofire'] <= t < e['retrofire']+retro['burn_s']:
         isp = retro['isp_vac_s']-(retro['isp_vac_s']-retro['isp_sea_s'])*min(1.0, pressure)
         value = retro['flow_kg_s']*G0*isp
-        # Ideal attitude tracking of heatshield_forward(): thrust opposes surface velocity.
+        # Идеальное удержание ориентации heatshield_forward(): тяга направлена против скорости относительно поверхности.
         direction = [-w[i]/speed for i in range(2)] if speed>1e-8 else list(er)
         thrust = [thrust[i]+value*direction[i] for i in range(2)]
         total_thrust += value
@@ -100,11 +100,11 @@ def forces(t, y, p):
 # Нормальная форма Коши: восемь производных явно выражены через текущее состояние и время.
 # Измеренные траектории не читаются.
 def rhs(t, y, p):
-    """Explicit first order system y'=f(t,y); no trajectory samples are read."""
+    """Явная система первого порядка y'=f(t,y); измеренные точки траектории не считываются."""
     r, er, _, _, _ = geometry(y, p)
     force, q, _, _, pressure = forces(t, y, p)
     mass = y[4]
-    if mass <= 0: raise ValueError('Nonpositive mass')
+    if mass <= 0: raise ValueError('Масса должна быть положительной.')
     mu = p['body']['mu_m3_s2']
     h_agl = r-p['body']['radius_m']-p['initial']['landing_ground_asl_m']
     e = p['events_s']; a = p['aerodynamics']
@@ -124,7 +124,7 @@ def rk4(t, y, dt, p):
     k1=rhs(t,y,p)
     k2=rhs(t+dt/2,[a+dt*b/2 for a,b in zip(y,k1)],p)
     k3=rhs(t+dt/2,[a+dt*b/2 for a,b in zip(y,k2)],p)
-    # Left endpoint limit at scheduled discontinuities, followed by a jump outside RK4.
+    # В момент запланированного разрыва используем предел слева, затем применяем скачок отдельно от шага RK4.
     k4=rhs(t+dt-1e-9,[a+dt*b for a,b in zip(y,k3)],p)
     return [a+dt*(b+2*c+2*d+e)/6 for a,b,c,d,e in zip(y,k1,k2,k3,k4)]
 
@@ -168,7 +168,7 @@ def simulate(p, dt=0.05, max_time=1200):
             return rows
         t,y=new_t,new
         rows.append(after)
-    raise RuntimeError('No surface contact within integration window')
+    raise RuntimeError('Касание поверхности не произошло за отведённое время интегрирования.')
 
 
 def main():
@@ -177,13 +177,13 @@ def main():
     parser.add_argument('--dt',type=float,default=0.05)
     parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'physics/results/calibration/full-flight.csv')
     args=parser.parse_args()
-    if not 0<args.dt<=0.2: parser.error('Use 0 < dt <= 0.2 seconds for parachute stability')
+    if not 0<args.dt<=0.2: parser.error('Для устойчивости расчёта раскрытия парашюта используйте шаг 0 < dt <= 0,2 с.')
     p=json.loads(args.parameters.read_text(encoding='utf-8'));rows=simulate(p,args.dt)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with args.out.open('w',encoding='utf-8',newline='') as f:
         writer=csv.writer(f);writer.writerow(FIELDS);writer.writerows(rows)
     apex=max(rows,key=lambda a:a[1]);last=rows[-1]
-    print(f'Apogee: {apex[1]/1000:.3f} km at {apex[0]:.2f} s; contact {last[0]:.2f} s, Vvertical {last[2]:.2f} m/s')
+    print(f'Апогей: {apex[1]/1000:.3f} км на {apex[0]:.2f} с; касание поверхности на {last[0]:.2f} с, вертикальная скорость {last[2]:.2f} м/с')
 
 
 if __name__=='__main__':main()

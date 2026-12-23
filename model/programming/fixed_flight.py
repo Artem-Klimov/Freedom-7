@@ -1,4 +1,4 @@
-"""Independent flight prediction: fixed physical parameters and simulated autopilot events."""
+"""Независимый прогноз полёта: фиксированные физические параметры и расчётные события автопилота."""
 import argparse,copy,csv,json,math
 from pathlib import Path
 from full_flight import geometry,observed,rk4,FIELDS
@@ -7,8 +7,8 @@ from full_flight import geometry,observed,rk4,FIELDS
 # Основной офлайн-решатель: константы отдельного опорного опыта, заданная отсечка и шаг.
 # Самостоятельно определяет события, не обращается к игре или текущему CSV.
 def simulate_fixed(constants,cutoff=125.,dt=.05,ground_altitude=None,max_time=1800.):
-    if constants.get('mode')!='fixed_constants':raise ValueError('Expected fixed physics_constants.json')
-    if not 0<dt<=.2 or not 0<cutoff<500:raise ValueError('Invalid dt or cutoff')
+    if constants.get('mode')!='fixed_constants':raise ValueError('Ожидался файл фиксированных констант physics_constants.json.')
+    if not 0<dt<=.2 or not 0<cutoff<500:raise ValueError('Недопустимый шаг интегрирования или время отсечки.')
     # Глубокая копия отделяет рабочие параметры и события от исходного словаря. Константы остаются
     # неизменными.
     p=copy.deepcopy(constants)
@@ -59,7 +59,7 @@ def simulate_fixed(constants,cutoff=125.,dt=.05,ground_altitude=None,max_time=18
         if 'apogee' not in done and 'capsule_separation' in done and old[2]>0>=current[2]:
             fraction=old[2]/(old[2]-current[2]);step*=fraction
             new=rk4(t,y,step,p);now=t+step;apply('apogee',now,new)
-        # A mass reset is not a fuel burn: separation leaves the fixed capsule payload.
+        # Скачок массы не является расходом топлива: после отделения остаётся капсула фиксированной массы.
         for name in ['booster_cutoff','escape_tower_jettison','capsule_separation','retrofire','retropack_jettison']:
             if name not in done and now>=e[name]-1e-8:apply(name,now,new)
         # Парашютные команды вычисляются по высоте AGL и полной расчётной скорости; не берутся из
@@ -80,7 +80,7 @@ def simulate_fixed(constants,cutoff=125.,dt=.05,ground_altitude=None,max_time=18
             apply('touchdown',now,new);rows.append(observed(now,new,p))
             return rows,events,p
         rows.append(observed(now,new,p));t,y=now,new
-    raise RuntimeError('Model did not reach the ground in the allotted time')
+    raise RuntimeError('Модель не достигла поверхности за отведённое время.')
 
 
 # Сохраняем расчётную траекторию и отдельно найденные самой моделью события.
@@ -101,7 +101,7 @@ def main():
     args=parser.parse_args();constants=json.loads(args.constants.read_text(encoding='utf-8'))
     rows,events,_=simulate_fixed(constants,args.cutoff,args.dt,args.ground_altitude)
     write_model(args.out,rows,events)
-    apex=max(rows,key=lambda a:a[1]);print(f'Model: apogee {apex[1]/1000:.3f} km at {apex[0]:.2f} s; contact {rows[-1][0]:.2f} s')
+    apex=max(rows,key=lambda a:a[1]);print(f'Модель: апогей {apex[1]/1000:.3f} км на {apex[0]:.2f} с; касание поверхности на {rows[-1][0]:.2f} с')
 
 
 if __name__=='__main__':main()
