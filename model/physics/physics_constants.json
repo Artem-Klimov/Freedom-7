@@ -599,7 +599,7 @@
     "flow_kg_s": 65.52393336404359,
     "nominal_flow_kg_s": 65.52393336404359,
     "flow_note": "Fixed nominal BDB flow, not estimated from the compared flight.",
-    "tilt_west_deg": 0.966400146484375,
+    "tilt_west_deg": 0.0,
     "initial_propellant_kg": 8500
   },
   "retro": {

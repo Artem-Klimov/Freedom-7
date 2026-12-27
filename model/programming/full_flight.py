@@ -119,7 +119,7 @@ def rhs(t, y, p):
 
 
 # Один шаг Рунге–Кутты 4-го порядка: четыре оценки производной (начало, две середины, конец) и
-# взвешенная сумма 1:2:2:1. Шаг 0,05 с расчётного времени не является частотой телеметрии.
+# взвешенная сумма 1:2:2:1. Шаг интегрирования задаётся параметром dt (в модели по умолчанию 0,01 с) и не является частотой телеметрии.
 def rk4(t, y, dt, p):
     k1=rhs(t,y,p)
     k2=rhs(t+dt/2,[a+dt*b/2 for a,b in zip(y,k1)],p)
@@ -174,7 +174,7 @@ def simulate(p, dt=0.05, max_time=1200):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--parameters',type=Path,default=Path(__file__).resolve().parents[1]/'physics/results/calibration/full_flight_parameters.json')
-    parser.add_argument('--dt',type=float,default=0.05)
+    parser.add_argument('--dt',type=float,default=0.01)
     parser.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'physics/results/calibration/full-flight.csv')
     args=parser.parse_args()
     if not 0<args.dt<=0.2: parser.error('Для устойчивости расчёта раскрытия парашюта используйте шаг 0 < dt <= 0,2 с.')

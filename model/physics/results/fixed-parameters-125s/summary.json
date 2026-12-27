@@ -1,0 +1,67 @@
+{
+  "mode": "fixed_parameters_no_current_flight_fitting",
+  "constants_version": "fixed-ksp-bdb-v1",
+  "constants_sha256": "d757da1ccaca71bf171a8daaae56a089317cee0d7c79c8bd7e0500edb2a0383f",
+  "empirical_reference_run": "validation-20261210-163716",
+  "compared_run": "validation-20261213-222303",
+  "same_as_reference": false,
+  "control": {
+    "requested_cutoff_s": 125.0,
+    "source": "CLI"
+  },
+  "clock": {
+    "offset_s": 1.2999112759953846,
+    "method": "event altitude alignment, 5 consistent estimates"
+  },
+  "ground_asl_m": 65.78816187032498,
+  "model": {
+    "apogee_m": 152762.17412198114,
+    "apogee_t_s": 307.67667453460126,
+    "contact_t_s": 822.0079578909358,
+    "contact_speed_m_s": 5.857423987873633
+  },
+  "ksp": {
+    "apogee_m": 161094.34023187088,
+    "last_recorded_time_s": 758.5400887240046,
+    "touchdown_t_s": 758.56
+  },
+  "errors": {
+    "altitude_m": {
+      "mae": 4999.889898682963,
+      "rmse": 7309.192120071226,
+      "max_abs": 17395.108595871556,
+      "n": 3508
+    },
+    "vertical_speed_m_s": {
+      "mae": 48.783361001012416,
+      "rmse": 115.34631057518088,
+      "max_abs": 790.5888299424665,
+      "n": 3508
+    },
+    "surface_speed_m_s": {
+      "mae": 49.49448440428887,
+      "rmse": 115.74222567404793,
+      "max_abs": 791.7298440831757,
+      "n": 3508
+    },
+    "mass_kg": {
+      "mae": 1.3429748719729135,
+      "rmse": 4.81574846340369,
+      "max_abs": 34.28462404919901,
+      "n": 3447
+    },
+    "thrust_n": {
+      "mae": 275.2784208308873,
+      "rmse": 3049.9146903906567,
+      "max_abs": 159993.09375,
+      "n": 3508
+    },
+    "g_force_g": {
+      "mae": 0.3004565871200095,
+      "rmse": 1.103012172379368,
+      "max_abs": 9.642802775877264,
+      "n": 3508
+    }
+  },
+  "note": "No current-flight fit. Approximate physics, ideal attitude and flat prescribed ground; this is not a blind prospective validation."
+}

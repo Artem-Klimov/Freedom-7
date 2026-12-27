@@ -20,6 +20,10 @@ def main():
     # Фиксируем номинальный массовый расход BDB вместо расхода, подогнанного по выбранному полёту.
     frozen['main_engine']['flow_kg_s']=p['main_engine']['nominal_flow_kg_s']
     frozen['main_engine']['flow_note']='Fixed nominal BDB flow, not estimated from the compared flight.'
+    # Independent idealization: use strictly radial thrust rather than carrying over a tilt
+    # estimated from reference-flight pitch telemetry.
+    frozen['main_engine']['tilt_west_deg']=0.0
+    frozen['main_engine']['tilt_note']='Idealized radial thrust; zero tilt is an assumption, not a measured nozzle alignment.'
     frozen['initial']['note']='Initial conditions and default flat ground from the separate 100 s reference. Override ground explicitly for a different known terrain; no compared-flight data is read.'
     # Масса при отделении носителя — фиксированная характеристика полезной нагрузки, а не скачок, подбираемый отдельно для каждого полёта.
     for key in ['booster_drop_kg','final_kg']:frozen['masses'].pop(key,None)
