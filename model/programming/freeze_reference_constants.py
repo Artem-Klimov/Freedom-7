@@ -48,7 +48,7 @@ def main():
         'initial':'100 s reference site height and initial conditions; ground height is a scenario assumption.'}
     # Сохраняем версию, происхождение и хеши исходников констант; изменение этого файла — отдельная
     # осознанная калибровка.
-    path=ROOT/'model/physics/physics_constants.json'
+    path=ROOT/'model/physics_constants.json'
     path.write_bytes((json.dumps(frozen,ensure_ascii=False,indent=2)+'\n').encode('utf-8'))
     print('Фиксированные опорные константы сохранены:',path)
 

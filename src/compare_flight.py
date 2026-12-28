@@ -80,7 +80,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--run',help='путь к CSV или префикс полёта')
     parser.add_argument('--latest',action='store_true',help='последний завершённый записанный полёт')
-    parser.add_argument('--constants',type=Path,default=ROOT/'model/physics/physics_constants.json')
+    parser.add_argument('--constants',type=Path,default=ROOT/'model/physics_constants.json')
     parser.add_argument('--cutoff',type=float,help='заданное время отсечки; иначе берётся из предстартовых метаданных полёта')
     parser.add_argument('--events',type=Path)
     parser.add_argument('--time-offset',type=float)
