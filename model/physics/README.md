@@ -2,12 +2,12 @@
 
 | Файл | Назначение |
 | --- | --- |
-| [physics_constants.json](physics_constants.json) | Фиксированный набор fixed-ksp-bdb-v1 с происхождением чисел |
+| [physics_constants.json](../physics_constants.json) | Фиксированный набор fixed-ksp-bdb-v1 с происхождением чисел |
 | [fixed_flight.py](../programming/fixed_flight.py) | Самостоятельная траектория и собственные события |
 | [full_flight.py](../programming/full_flight.py) | Геометрия, силы, форма Коши, RK4, наблюдаемые величины |
 | [FIXED_PARAMETERS_MODEL.md](FIXED_PARAMETERS_MODEL.md) | Формулы, допущения и объяснение результата |
 | [Word](Freedom7_KSP_Fixed_Parameters_Model.docx), [PDF](Freedom7_KSP_Fixed_Parameters_Model.pdf) | Готовая глава модели |
-| [rocket_parameters.json](rocket_parameters.json) | Справочные измерения и источники параметров аппарата |
+| [rocket_parameters.json](../rocket_parameters.json) | Справочные измерения и источники параметров аппарата |
 | [freeze_reference_constants.py](../programming/freeze_reference_constants.py) | Явная подготовка набора по опорному опыту |
 | [prepare_full_flight.py](../programming/prepare_full_flight.py) | Отдельный инструмент калибровки выбранной записи |
 

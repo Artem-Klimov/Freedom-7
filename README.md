@@ -13,7 +13,7 @@
 | Основные графики и ошибки | [model/physics/results/fixed-parameters-125s](model/physics/results/fixed-parameters-125s/) |
 | Исходные данные полётов | [runs: описание всех файлов](runs/README.md) |
 | Ракета KSP | [craft](craft/) |
-| Готовый отчёт | [Word](report/Freedom7_Report.docx), [PDF](report/Freedom7_Report.pdf), [презентация](report/Freedom7_Mercury.pptx) |
+| Готовый отчёт | [Word](report/Freedom7_Report_итог.docx), [PDF](report/Freedom7_Report.pdf), [презентация](report/Freedom7_Mercury%20%282%29.pptx) |
 | Инструкции и параметры аппарата | [Параметры аппарата](craft/ROCKET_PARAMETERS.md) |
 
 ## Как запустить
